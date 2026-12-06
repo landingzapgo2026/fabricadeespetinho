@@ -1,0 +1,13 @@
+node_modules
+data
+fotos
+.env
+.env.*
+!.env.example
+.git
+.opencode
+*.log
+.DS_Store
+tests
+VALIDACAO.md
+FINALIZACAO.md

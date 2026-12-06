@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "src/app/api/notas/extrair-imagem/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/ia/cadastrar-produto-foto/route.ts": {
+      "maxDuration": 60
+    }
+  },
+  "regions": ["gru1"]
+}

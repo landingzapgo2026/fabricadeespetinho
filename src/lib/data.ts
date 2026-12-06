@@ -1,0 +1,327 @@
+export const CONVENIENCE_FEE = 1.99;
+import type { MenuItem, Sector } from './types';
+
+
+export const DELIVERY_FEE = 6.9;
+
+export const STORE = {
+  name: 'Açougue & Fábrica de Espetos',
+  suffix: 'Carnes Nobres · Espetos · Delivery',
+  cnpj: '12.345.678/0001-90',
+  address: 'Av. das Brasas, 1200 - Centro',
+  city: 'Sua Cidade/UF',
+  phone: '5599999999000',
+  whatsapp: '5599999999000',
+};
+
+export const CATEGORIES = [
+  'Espetos da Casa',
+  'Carnes & Cortes',
+  'Combos Churrasco',
+  'Guarnições',
+  'Bebidas',
+  'Sobremesas',
+];
+
+const SIDE_OPTIONS = [
+  { id: 'arroz', name: 'Arroz Branco Soltinho', extra: 0 },
+  { id: 'farofa', name: 'Farofa na Manteiga da Terra', extra: 3 },
+  { id: 'fritas', name: 'Batata Frita Rústica', extra: 4 },
+  { id: 'macaxeira', name: 'Macaxeira Dourada', extra: 4 },
+  { id: 'salada', name: 'Salada Verde da Casa', extra: 2 },
+  { id: 'vinagrete', name: 'Vinagrete da Casa', extra: 0 },
+  { id: 'paoalho', name: 'Pão de Alho (2un)', extra: 5 },
+];
+
+export const SIDE_OPTIONS_LIST = SIDE_OPTIONS;
+
+const IMG = {
+  skewer: 'https://images.pexels.com/photos/40646204/pexels-photo-40646204.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  picanha: 'https://images.pexels.com/photos/40646907/pexels-photo-40646907.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  contra: 'https://images.pexels.com/photos/28893439/pexels-photo-28893439.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  alcatra: 'https://images.pexels.com/photos/40646909/pexels-photo-40646909.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  cupim: 'https://images.pexels.com/photos/39609678/pexels-photo-39609678.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  frango: 'https://images.pexels.com/photos/9500198/pexels-photo-9500198.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  linguiça: 'https://images.pexels.com/photos/37324427/pexels-photo-37324427.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  comboEspetos: 'https://images.pexels.com/photos/30146227/pexels-photo-30146227.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  comboFamilia: 'https://images.pexels.com/photos/37322776/pexels-photo-37322776.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  farofa: 'https://images.pexels.com/photos/19781600/pexels-photo-19781600.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  arroz: 'https://images.pexels.com/photos/19781602/pexels-photo-19781602.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  vinagrete: 'https://images.pexels.com/photos/34284708/pexels-photo-34284708.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  batata: 'https://images.pexels.com/photos/39799185/pexels-photo-39799185.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  paoalho: 'https://images.pexels.com/photos/18303016/pexels-photo-18303016.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  cerveja: 'https://images.pexels.com/photos/8215110/pexels-photo-8215110.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  refrigerante: 'https://images.pexels.com/photos/2479242/pexels-photo-2479242.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  agua: 'https://images.pexels.com/photos/8215113/pexels-photo-8215113.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  suco: 'https://images.pexels.com/photos/37214597/pexels-photo-37214597.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  pudim: 'https://images.pexels.com/photos/34474034/pexels-photo-34474034.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  sobremesa: 'https://images.pexels.com/photos/6605961/pexels-photo-6605961.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+};
+
+export const MENU: MenuItem[] = [
+  // ---------- Espetos da Casa ----------
+  {
+    id: 'espetopicanha',
+    name: 'Espeto de Picanha',
+    description: 'Cubo de picanha maturada na brasa, suculento e macio. Vendido por unidade.',
+    price: 6.9,
+    category: 'Espetos da Casa',
+    image: IMG.picanha,
+    sector: 'espeteria',
+  },
+  {
+    id: 'espetofrango',
+    name: 'Espeto de Frango',
+    description: 'Cubos de frango temperados e grelhados na brasa de lenha. Vendido por unidade.',
+    price: 4.9,
+    category: 'Espetos da Casa',
+    image: IMG.frango,
+    sector: 'espeteria',
+  },
+  {
+    id: 'espetolinguiça',
+    name: 'Espeto de Linguiça Toscana',
+    description: 'Linguiça artesanal toscana assada na brasa, bem temperada. Vendido por unidade.',
+    price: 5.9,
+    category: 'Espetos da Casa',
+    image: IMG.linguiça,
+    sector: 'espeteria',
+  },
+  {
+    id: 'espetocupim',
+    name: 'Espeto de Cupim',
+    description: 'Cubos de cupim grelhados na brasa, macio e saboroso. Vendido por unidade.',
+    price: 7.9,
+    category: 'Espetos da Casa',
+    image: IMG.cupim,
+    sector: 'espeteria',
+  },
+  {
+    id: 'espetoalcatra',
+    name: 'Espeto de Alcatra',
+    description: 'Cubos de alcatra na brasa, suculentos e ao ponto. Vendido por unidade.',
+    price: 8.9,
+    category: 'Espetos da Casa',
+    image: IMG.alcatra,
+    sector: 'espeteria',
+  },
+  {
+    id: 'espetomisto',
+    name: 'Espeto Misto (3 un)',
+    description: 'Três espetinhos: picanha, frango e linguiça toscana na brasa.',
+    price: 16.9,
+    category: 'Espetos da Casa',
+    image: IMG.skewer,
+    sector: 'espeteria',
+  },
+
+  // ---------- Carnes & Cortes ----------
+  {
+    id: 'picanhakg',
+    name: 'Picanha (por kg)',
+    description: 'Picanha maturada, corte nobre, vendida por kilo. Ideal para seu churrasco em casa.',
+    price: 89.9,
+    category: 'Carnes & Cortes',
+    image: IMG.picanha,
+    sector: 'acougue',
+  },
+  {
+    id: 'contrafilekg',
+    name: 'Contrafilé (por kg)',
+    description: 'Contrafilé nobre, macio e saboroso, vendido por kilo.',
+    price: 69.9,
+    category: 'Carnes & Cortes',
+    image: IMG.contra,
+    sector: 'acougue',
+  },
+  {
+    id: 'alcatrakg',
+    name: 'Alcatra (por kg)',
+    description: 'Alcatra suculenta para grelhar, vendida por kilo.',
+    price: 59.9,
+    category: 'Carnes & Cortes',
+    image: IMG.alcatra,
+    sector: 'acougue',
+  },
+  {
+    id: 'cupimkg',
+    name: 'Cupim (por kg)',
+    description: 'Cupim bovino, ideal para brasa lenta, vendido por kilo.',
+    price: 49.9,
+    category: 'Carnes & Cortes',
+    image: IMG.cupim,
+    sector: 'acougue',
+  },
+  {
+    id: 'frangointeiro',
+    name: 'Frango Inteiro Resfriado',
+    description: 'Frango inteiro resfriado, pronto para temperar e assar na brasa.',
+    price: 29.9,
+    category: 'Carnes & Cortes',
+    image: IMG.frango,
+    sector: 'acougue',
+  },
+
+  // ---------- Combos Churrasco ----------
+  {
+    id: 'combo-espetos',
+    name: 'Combo Espetinho da Casa',
+    description: '10 espetinhos mistos (picanha, frango e linguiça) + farofa + vinagrete. Serve 3 a 4 pessoas.',
+    price: 49.9,
+    category: 'Combos Churrasco',
+    image: IMG.comboEspetos,
+    sector: 'espeteria',
+    isCombo: true,
+    sideOptions: SIDE_OPTIONS,
+    defaultSides: ['farofa', 'vinagrete'],
+    serves: 4,
+  },
+  {
+    id: 'combo-familia-brasa',
+    name: 'Combo Família da Brasa',
+    description: '1,5 kg de carnes (picanha, contrafilé e alcatra) + 6 espetinhos + 3 guarnições + 2 refrigerantes. Serve até 6 pessoas.',
+    price: 149.9,
+    category: 'Combos Churrasco',
+    image: IMG.comboFamilia,
+    sector: 'acougue',
+    isCombo: true,
+    sideOptions: SIDE_OPTIONS,
+    defaultSides: ['arroz', 'farofa', 'vinagrete'],
+    serves: 6,
+  },
+  {
+    id: 'combo-casal',
+    name: 'Combo do Casal',
+    description: '4 espetinhos mistos + 2 guarnições + 2 sucos naturais. Serve 2 pessoas.',
+    price: 39.9,
+    category: 'Combos Churrasco',
+    image: IMG.skewer,
+    sector: 'espeteria',
+    isCombo: true,
+    sideOptions: SIDE_OPTIONS,
+    defaultSides: ['arroz', 'macaxeira'],
+    serves: 2,
+  },
+
+  // ---------- Guarnições ----------
+  {
+    id: 'arroz-branco',
+    name: 'Arroz Branco Soltinho',
+    description: 'Arroz branco soltinho, feito na hora.',
+    price: 12.9,
+    category: 'Guarnições',
+    image: IMG.arroz,
+    sector: 'copa',
+  },
+  {
+    id: 'farofa-manteiga',
+    name: 'Farofa na Manteiga da Terra',
+    description: 'Farofa dourada na manteiga de garrafa com banana da terra.',
+    price: 18.9,
+    category: 'Guarnições',
+    image: IMG.farofa,
+    sector: 'copa',
+  },
+  {
+    id: 'vinagrete-casa',
+    name: 'Vinagrete da Casa',
+    description: 'Vinagrete fresco de tomate, cebola e pimentão.',
+    price: 8.9,
+    category: 'Guarnições',
+    image: IMG.vinagrete,
+    sector: 'copa',
+  },
+  {
+    id: 'batata-frita',
+    name: 'Batata Frita Rústica',
+    description: 'Batatas com casca, alecrim e flor de sal. Porção grande.',
+    price: 19.9,
+    category: 'Guarnições',
+    image: IMG.batata,
+    sector: 'copa',
+  },
+  {
+    id: 'macaxeira',
+    name: 'Macaxeira Dourada',
+    description: 'Macaxeira cozida e frita na hora, crocante por fora e macia por dentro.',
+    price: 21.9,
+    category: 'Guarnições',
+    image: IMG.farofa,
+    sector: 'copa',
+  },
+  {
+    id: 'paoalho',
+    name: 'Pão de Alho (2 unidades)',
+    description: 'Pão de alho assado na manteiga, quentinho.',
+    price: 14.9,
+    category: 'Guarnições',
+    image: IMG.paoalho,
+    sector: 'copa',
+  },
+
+  // ---------- Bebidas ----------
+  {
+    id: 'cerveja-lata',
+    name: 'Cerveja Lata 350ml',
+    description: 'Gelada, lata unidade.',
+    price: 7.9,
+    category: 'Bebidas',
+    image: IMG.cerveja,
+    sector: 'copa',
+  },
+  {
+    id: 'refri-lata',
+    name: 'Refrigerante Lata 350ml',
+    description: 'Cola, guaraná ou limão.',
+    price: 7.9,
+    category: 'Bebidas',
+    image: IMG.refrigerante,
+    sector: 'copa',
+  },
+  {
+    id: 'agua-mineral',
+    name: 'Água Mineral 500ml',
+    description: 'Com ou sem gás.',
+    price: 5.9,
+    category: 'Bebidas',
+    image: IMG.agua,
+    sector: 'copa',
+  },
+  {
+    id: 'suco-natural',
+    name: 'Suco Natural 500ml',
+    description: 'Feito na hora com fruta fresca, sem açúcar adicionado.',
+    price: 12.9,
+    category: 'Bebidas',
+    image: IMG.suco,
+    sector: 'copa',
+  },
+
+  // ---------- Sobremesas ----------
+  {
+    id: 'pudim-leite',
+    name: 'Pudim de Leite da Casa',
+    description: 'Cremoso, com calda de caramelo artesanal.',
+    price: 14.9,
+    category: 'Sobremesas',
+    image: IMG.pudim,
+    sector: 'copa',
+  },
+  {
+    id: 'sobremesa-casa',
+    name: 'Sobremesa da Casa',
+    description: 'Porção generosa de sobremesa do dia.',
+    price: 16.9,
+    category: 'Sobremesas',
+    image: IMG.sobremesa,
+    sector: 'copa',
+  },
+];
+
+export const INITIAL_TABLES = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+
+export const SECTOR_LABELS: Record<Sector, string> = {
+  acougue: 'Açougue',
+  espeteria: 'Espeteria',
+  copa: 'Copa',
+};

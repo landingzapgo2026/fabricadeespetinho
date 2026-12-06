@@ -1,0 +1,581 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders           Order[]
+  stockMovements   StockMovement[]
+
+  @@index([email])
+}
+
+enum Role {
+  ADMIN
+  ACOUGUE
+  PRODUCAO
+  CAIXA
+  OPERATOR
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slug      String   @unique
+  type      ProductType
+  description String?
+  color     String   @default("#8B4513")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[]
+
+  @@index([type])
+}
+
+enum ProductType {
+  ACOGUE
+  ESPETO
+}
+
+model Product {
+  id                    Int       @id @default(autoincrement())
+  name                  String
+  description           String?
+  code                  String    @unique
+  type                  ProductType
+  categoryId            Int
+  category              Category  @relation(fields: [categoryId], references: [id])
+  unit                  UnitType  @default(UN)
+  price                 Float     // preço de venda varejo (visitante)
+  precoClienteCadastrado Float?   // preço exclusivo para cliente logado (clube/atacado)
+  precoPromocionalUpsell Float?   // preço promocional "Compre Junto" no carrinho
+  precoRevenda           Float?   // preço de revenda / atacado
+  destacado              Boolean  @default(false) // produto campeão/destaque na vitrine
+  stock                 Float     // estoque atual (kg ou unidades)
+  minStock              Float     @default(0)
+  percentualPerda       Float     @default(0) // % de perda osso/limpeza (ex: 30 para costela)
+  active                Boolean   @default(true)
+  image                 String?
+  custoProducao         Float?    // custo de produção calculado pela ficha técnica
+  codigoBarras          String?   @unique // EAN-13 / GTIN
+  dataValidadeProxima   DateTime? // próxima data de validade do lote
+  alertaValidadeDias    Int       @default(7) // dias antes do vencimento para alerta
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  orderItems      OrderItem[]
+  stockMovements  StockMovement[]
+  fichaTecnica    FichaTecnica?
+  insumos         Insumo[] @relation("InsumoProdutoEstoque")
+  orderProductions OrderProduction[]
+  orderLosses     OrderLoss[]
+  itensNotaEntrada ItemNotaEntrada[] @relation("ItemNotaProduto")
+  movimentacoesEstoque MovimentacaoEstoque[]
+
+  @@index([type])
+  @@index([categoryId])
+  @@index([active])
+  @@index([codigoBarras])
+}
+
+enum UnitType {
+  KG
+  UN
+  PCT
+}
+
+// --- NOVOS MODELOS: FICHA TÉCNICA E PRECIFICAÇÃO ---
+
+model Insumo {
+  id                        Int      @id @default(autoincrement())
+  nome                      String
+  unidadeCompra             UnidadeCompra  // KG, UN, LT, PCT
+  precoCompra               Float        // valor pago na unidade de compra
+  fatorPerdaPercentual      Float        @default(0) // % de perda/limpeza (ex: 10)
+  custoRealPorUnidade       Float        // calculado automaticamente
+  estoqueAtual              Float        @default(0) // estoque atual em KG ou UN
+  estoqueMinimoAlerta       Float        @default(0) // alerta quando estiver abaixo disso
+  custoMedioKg              Float        @default(0) // custo médio por Kg/unidade
+  produtoEstoqueId          Int?         // vincula a um produto do estoque para puxar preço de custo
+  produtoEstoque            Product?     @relation("InsumoProdutoEstoque", fields: [produtoEstoqueId], references: [id])
+  fornecedorId              String?      // fornecedor principal deste insumo
+  fornecedor                Fornecedor?  @relation("InsumosDoFornecedor", fields: [fornecedorId], references: [id])
+  codigoBarras              String?   @unique // EAN-13 / GTIN
+  dataValidadeProxima       DateTime?    // próxima data de validade do lote
+  alertaValidadeDias        Int         @default(7) // dias antes do vencimento para alerta
+
+  itensFichaTecnica         ItemFichaTecnica[]
+  itensNotaEntrada          ItemNotaEntrada[] @relation("ItemNotaInsumo")
+  movimentacoesEstoque      MovimentacaoEstoque[]
+
+  createdAt                 DateTime     @default(now())
+  updatedAt                 DateTime     @updatedAt
+
+  @@index([nome])
+  @@index([produtoEstoqueId])
+  @@index([codigoBarras])
+  @@index([fornecedorId])
+}
+
+enum UnidadeCompra {
+  KG
+  UN
+  LT
+  PCT
+}
+
+model FichaTecnica {
+  id                        Int      @id @default(autoincrement())
+  produtoId                 Int      @unique
+  produto                   Product  @relation(fields: [produtoId], references: [id])
+  rendimentoQuantidade      Float    // qtde de unidades produzidas (ex: 1 espeto, 50 espetos, 1 kit)
+  margemLucroDesejada       Float    @default(0) // ex: 45
+  custosFixosPercentual     Float    @default(0) // ex: 10
+  custoTotalProducao        Float    @default(0) // soma dos itens
+  custoUnitario             Float    @default(0) // custo total / rendimento
+  precoVendaSugerido        Float    @default(0) // custo + fixos + margem
+  precoVendaAplicado        Boolean   @default(false) // se o preço sugerido foi aplicado ao produto
+
+  itens                     ItemFichaTecnica[]
+
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@index([produtoId])
+}
+
+enum UnidadeUso {
+  G
+  KG
+  UN
+}
+
+model ItemFichaTecnica {
+  id                   Int      @id @default(autoincrement())
+  fichaTecnicaId       Int
+  fichaTecnica         FichaTecnica @relation(fields: [fichaTecnicaId], references: [id], onDelete: Cascade)
+  insumoId             Int
+  insumo               Insumo   @relation(fields: [insumoId], references: [id])
+  quantidadeNominal    Float    @default(0) // peso/quantidade padrão da receita (ex: 100g)
+  quantidadeBaixaEstoque Float @default(0) // peso/quantidade máxima com margem de segurança para dar baixa (ex: 120g)
+  margemSegurancaPercentual Float @default(0) // % de margem (ex: 20 = 100g -> 120g)
+  unidadeUso           UnidadeUso // G, KG, UN
+  custoCalculadoItem   Float    // custo calculado para esta quantidade
+
+  createdAt            DateTime @default(now())
+
+  @@index([fichaTecnicaId])
+  @@index([insumoId])
+}
+
+// --- MODELO CLIENTE CADASTRADO (CLUBE DE VANTAGENS) ---
+
+model Client {
+  id            Int      @id @default(autoincrement())
+  name          String   // Nome Completo / Razão Social
+  documentType  String   // CPF ou CNPJ
+  document      String   @unique // número do documento
+  email         String   @unique
+  phone         String   // WhatsApp
+  address       String?  // Endereço
+  neighborhood  String?  // Bairro em Pentecoste - CE
+  password      String
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders Order[]
+  clientAddresses ClientAddress[]
+
+  @@index([document])
+  @@index([email])
+}
+
+// --- MODELO ORDEM DE PRODUÇÃO AUTOMÁTICA ---
+
+enum ProductionStatus {
+  PENDENTE_ACOGUE
+  PENDENTE_PRODUCAO
+  EM_PRODUCAO
+  CONCLUIDO
+  CANCELADO
+}
+
+model OrderProduction {
+  id          Int             @id @default(autoincrement())
+  orderId     Int
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int
+  product     Product         @relation(fields: [productId], references: [id])
+  quantity    Float           // quantidade a produzir
+  unit        UnitType        // unidade de medida
+  status      ProductionStatus @default(PENDENTE_ACOGUE)
+  sector      String          // 'ACOGUE' ou 'PRODUCAO'
+  notes       String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  completedAt DateTime?
+
+  @@index([status])
+  @@index([sector])
+  @@index([orderId])
+}
+
+// --- MODELO LOGÍSTICA DE ENTREGA ---
+
+enum DeliveryOption {
+  RETIRADA_COMPLETA      // retira tudo junto no balcão
+  RETIRADA_FRACIONADA    // retira parte agora, parte depois
+  ENTREGA_COMPLETA       // entrega tudo junto (1 frete)
+  ENTREGA_FRACIONADA     // 2 viagens (estoque agora + produção depois)
+}
+
+enum PaymentStatus {
+  PENDENTE
+  PAGO_AGUARDANDO_ENTREGA
+  PAGO_CONCLUIDO
+  CANCELADO
+}
+
+model OrderLogistics {
+  id             Int            @id @default(autoincrement())
+  orderId        Int            @unique
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  option         DeliveryOption
+  neighborhoodId Int?
+  neighborhood   Neighborhood?  @relation(fields: [neighborhoodId], references: [id])
+  deliveryFee    Float          @default(0)
+  estimatedTime  Int?           // minutos estimados
+  paymentStatus  PaymentStatus  @default(PENDENTE)
+  pixKey         String?        // chave PIX para pagamento antecipado
+  pixQrCode      String?        // QR Code copia e cola
+  comprovanteUrl String?        // upload do comprovante
+  delivery1Completed Boolean   @default(false) // primeira entrega fracionada
+  delivery2Completed Boolean   @default(false) // segunda entrega fracionada
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([option])
+  @@index([paymentStatus])
+}
+
+// --- MODELO PERDA DE OSSO / QUEBRA POR PEDIDO ---
+
+model OrderLoss {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   Int
+  product     Product  @relation(fields: [productId], references: [id])
+  pesoVendido Float    // kg vendidos
+  percentualPerda Float // % de perda aplicada
+  pesoPerda   Float    // kg de perda/osso gerados
+  createdAt   DateTime @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// --- MODELO ENDEREÇO/BAIRRO DO CLIENTE (para delivery) ---
+
+model ClientAddress {
+  id          Int      @id @default(autoincrement())
+  clientId    Int
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  label       String?  // Casa, Trabalho, etc.
+  address     String
+  neighborhood String
+  city        String   @default("Pentecoste")
+  state       String   @default("CE")
+  zipCode     String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([clientId])
+}
+
+// --- ATUALIZAÇÕES NOS MODELOS EXISTENTES ---
+
+model Neighborhood {
+  id             Int      @id @default(autoincrement())
+  name           String   @unique
+  deliveryFee    Float    // taxa de entrega em reais
+  estimatedTime  Int      // em minutos
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  orders Order[]
+  orderLogistics OrderLogistics[]
+
+  @@index([active])
+}
+
+model Order {
+  id              Int       @id @default(autoincrement())
+  orderNumber     String    @unique
+  clientId        Int?      // cliente cadastrado (opcional)
+  client          Client?   @relation(fields: [clientId], references: [id])
+  customerName    String
+  customerPhone   String
+  customerAddress String?
+  neighborhoodId  Int?
+  neighborhood    Neighborhood? @relation(fields: [neighborhoodId], references: [id])
+  deliveryFee     Float     @default(0)
+  deliveryType    DeliveryType
+  deliveryOption  DeliveryOption? @default(RETIRADA_COMPLETA)
+  paymentMethod   PaymentMethod
+  paymentStatus   PaymentStatus @default(PENDENTE)
+  changeFor       Float?    // troco para dinheiro
+  subtotal        Float
+  total           Float
+  status          OrderStatus @default(AGUARDANDO_CONFIRMACAO)
+  notes           String?
+  source          OrderSource @default(ONLINE)
+  userId          Int?
+  user            User?     @relation(fields: [userId], references: [id])
+  pesoPerdaTotal  Float     @default(0) // total kg de perda/osso do pedido
+  taxaOperacionalTotal Float  @default(0) // total de taxas operacionais do pedido (R$ 1,99 por item)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  items OrderItem[]
+  logistics OrderLogistics?
+  productions OrderProduction[]
+  losses OrderLoss[]
+
+  @@index([status])
+  @@index([deliveryType])
+  @@index([createdAt])
+  @@index([orderNumber])
+  @@index([clientId])
+  @@index([paymentStatus])
+}
+
+enum DeliveryType {
+  RETIRADA
+  DELIVERY
+}
+
+enum PaymentMethod {
+  PIX
+  CARTAO
+  DINHEIRO
+}
+
+enum OrderStatus {
+  AGUARDANDO_CONFIRMACAO
+  CONFIRMADO
+  EM_PREPARO
+  PRONTO_RETIRADA
+  SAIU_ENTREGA
+  CONCLUIDO
+  CANCELADO
+}
+
+enum OrderSource {
+  ONLINE
+  PDV
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Float
+  unitPrice Float   // preço aplicado (varejo ou cliente cadastrado)
+  isClienteCadastrado Boolean @default(false) // se usou preço de cliente
+  descontoEconomia Float @default(0) // quanto economizou vs varejo
+  total     Float
+  pesoVendido Float?    // para carne/kg
+  percentualPerda Float? // % de perda aplicada
+  pesoPerda Float?      // kg de perda/osso gerados
+  notes     String?
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model StockMovement {
+  id          Int       @id @default(autoincrement())
+  productId   Int
+  product     Product   @relation(fields: [productId], references: [id])
+  type        MovementType
+  quantity    Float
+  reason      String?
+  reference   String?
+  userId      Int?
+  user        User?     @relation(fields: [userId], references: [id])
+  createdAt   DateTime  @default(now())
+
+  @@index([productId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+// --- NOTAS FISCAIS DE ENTRADA ---
+
+enum NotaStatus {
+  RASCUNHO_CONFERENCIA
+  LANCADA
+}
+
+enum VinculoTipo {
+  PRODUTO
+  INSUMO
+  NOVO
+}
+
+enum UnidadeNota {
+  KG
+  UN
+  CX
+  PCT
+}
+
+model NotaFiscalEntrada {
+  id               Int       @id @default(autoincrement())
+  numeroNota       String
+  chaveAcesso      String?   // 44 dígitos da NF-e
+  fornecedorId     String?   // vinculação com o fornecedor cadastrado
+  fornecedor       Fornecedor? @relation("NotasDoFornecedor", fields: [fornecedorId], references: [id])
+  fornecedorNome   String    // nome fornecido na nota (mesmo se não tiver cadastro)
+  fornecedorCnpj   String?
+  formaPagamento   String?   // ex: À Vista / PIX, 7 dias, 14/28 dias
+  statusPagamento  String    @default("PENDENTE") // PAGO | PENDENTE | VENCIDO
+  dataVencimento   DateTime?
+  dataEmissao      DateTime
+  valorTotal       Float     @default(0)
+  status           NotaStatus @default(RASCUNHO_CONFERENCIA)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  itens ItemNotaEntrada[]
+
+  @@index([numeroNota])
+  @@index([chaveAcesso])
+  @@index([status])
+  @@index([fornecedorId])
+  @@index([createdAt])
+}
+
+model ItemNotaEntrada {
+  id             Int      @id @default(autoincrement())
+  notaId         Int
+  nota           NotaFiscalEntrada @relation(fields: [notaId], references: [id], onDelete: Cascade)
+  codigoBarras   String?
+  descricaoNota  String
+  unidade        UnidadeNota
+  quantidade     Float
+  valorUnitario  Float     @default(0)
+  valorTotal     Float     @default(0)
+  dataValidade   DateTime?
+  vinculoTipo    VinculoTipo @default(NOVO)
+  produtoId      Int?      // vinculado a Product quando PRODUTO
+  produto        Product?  @relation("ItemNotaProduto", fields: [produtoId], references: [id])
+  insumoId       Int?      // vinculado a Insumo quando INSUMO
+  insumo         Insumo?   @relation("ItemNotaInsumo", fields: [insumoId], references: [id])
+
+  createdAt      DateTime  @default(now())
+
+  @@index([notaId])
+  @@index([codigoBarras])
+  @@index([vinculoTipo])
+  @@index([produtoId])
+  @@index([insumoId])
+}
+
+enum MovementType {
+  ENTRADA_NOTA
+  VENDA_DIRETA
+  BAIXA_FICHA_VENDA
+  BAIXA_FICHA_PRODUCAO
+  AJUSTE_INVENTARIO
+  PERDA_OSSO
+}
+
+// --- MOVIMENTAÇÃO DE ESTOQUE (KARDEX / AUDITORIA) ---
+
+model MovimentacaoEstoque {
+  id              Int      @id @default(autoincrement())
+  insumoId        Int?
+  insumo          Insumo?  @relation(fields: [insumoId], references: [id])
+  produtoId       Int?
+  produto         Product? @relation(fields: [produtoId], references: [id])
+  tipo            MovementType
+  quantidade      Float    // negativo para saída, positivo para entrada
+  saldoAnterior   Float
+  saldoPosterior  Float
+  referenciaId    String?  // ID do Pedido, Venda PDV, Ordem de Produção ou Nota Fiscal
+  referenciaTipo  String?  // PEDIDO | PDV | PRODUCAO | NOTA | AJUSTE
+  observacao      String?
+  gerouDeficit    Boolean   @default(false) // true se o estoque ficou negativo após esta baixa
+  createdAt       DateTime @default(now())
+
+  @@index([insumoId])
+  @@index([produtoId])
+  @@index([tipo])
+  @@index([gerouDeficit])
+  @@index([createdAt])
+}
+
+// --- MARKETING & PROMOÇÕES ---
+
+model MarketingConfig {
+  id                    Int      @id @default(autoincrement())
+  chave                 String   @unique // ex: 'pao-alho-premium-banner-ativo', 'pao-alho-premium-preco-upsell'
+  valor                 String   // valor da configuração (texto/JSON/numérico)
+  descricao             String?
+  updatedAt             DateTime @updatedAt
+
+  @@index([chave])
+}
+
+// --- FORNECEDORES ---
+
+model Fornecedor {
+  id                      String   @id @default(cuid())
+  razaoSocial             String
+  nomeFantasia            String?
+  cnpjCpf                 String   @unique
+  inscricaoEstadual       String?
+  categoriaFornecimento   String   // ex: Bovino / Meio Boi, Frango, Suíno, Carneiro, Embalagens & Vácuo, Temperos & Insumos, Geral
+  nomeContato             String?
+  telefoneWhatsapp        String?
+  telefoneSecundario      String?
+  email                   String?
+  cidade                  String?
+  estado                  String?
+  enderecoCompleto        String?
+  prazoPagamentoPadrao    String?   // ex: À Vista / PIX, 7 dias, 14/28 dias, Boleto
+  chavePixFornecedor      String?
+  observacoes             String?
+  ativo                   Boolean   @default(true)
+
+  notasFiscais            NotaFiscalEntrada[] @relation("NotasDoFornecedor")
+  insumos                 Insumo[] @relation("InsumosDoFornecedor")
+
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@index([cnpjCpf])
+  @@index([categoriaFornecimento])
+  @@index([ativo])
+}
