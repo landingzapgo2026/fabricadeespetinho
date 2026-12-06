@@ -476,3 +476,16 @@
 - AUDITORIA_DEPLOY.md
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 19:15:26
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_19-15-26.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- INALIZACAO.md
+- supabase/.temp/
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.
