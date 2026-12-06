@@ -52,3 +52,5 @@ next-env.d.ts
 
 # Legacy Vite project (migrated to Next.js)
 _legacy_vite/
+.vercel
+.env*

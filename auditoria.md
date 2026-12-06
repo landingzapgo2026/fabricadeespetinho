@@ -549,3 +549,22 @@
 - Nenhum
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 20:56:37
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_20-56-37.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- gitignore
+- INALIZACAO.md
+- rc/app/admin/fornecedores/[id]/page.tsx
+- rc/app/admin/orders/page.tsx
+- rc/app/admin/page.tsx
+- rc/app/order/[id]/page.tsx
+- rc/app/page.tsx
+- src/app/menu-client.tsx
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.

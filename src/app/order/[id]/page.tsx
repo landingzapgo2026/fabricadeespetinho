@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import { notFound } from 'next/navigation'
 import { Clock, CheckCircle2, Package, Truck, MapPin, Phone } from 'lucide-react'
 import { formatCurrency } from '@/lib/utils'
