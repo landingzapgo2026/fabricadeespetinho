@@ -1,11 +1,11 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 01:16:28
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_01-16-28.tar.gz`
+## Execução: 06/12/2026, 17:37:55
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_17-37-55.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- cripts/auditoria-backup.mjs
+- AUDITORIA_DEPLOY.md
 
 ## Árvore de diretórios e arquivos
 ```
@@ -20,9 +20,8 @@
 .opencode/state/shell-close.log
 .~lock.Instrucao do Garcom virtual.odt#
 AGENTS.md
+AUDITORIA_DEPLOY.md
 FINALIZACAO.md
-FINALIZACAO.md.20261206-004732.bak
-FINALIZACAO.md.20261206-010821.bak
 _legacy_vite/
 _legacy_vite/App.tsx
 _legacy_vite/index.css
@@ -207,7 +206,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-06_01-16-28.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-06_17-37-55.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
