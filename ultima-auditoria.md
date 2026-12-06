@@ -1,12 +1,11 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 19:15:26
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_19-15-26.tar.gz`
+## Execução: 06/12/2026, 19:19:50
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_19-19-50.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
-- supabase/.temp/
+- Nenhum arquivo modificado detectado
 
 ## Árvore de diretórios e arquivos
 ```
@@ -219,7 +218,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-06_19-15-26.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-06_19-19-50.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
