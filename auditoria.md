@@ -452,3 +452,15 @@
 - vercel.json
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 01:16:28
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-06_01-16-28.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- cripts/auditoria-backup.mjs
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.

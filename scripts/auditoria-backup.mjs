@@ -141,7 +141,7 @@ try {
   } else {
     console.log('ℹ️  Git: não é um repositório Git, pulando commit')
   }
-} catch (err: any) {
+} catch (err) {
   console.warn(`⚠️  Git: não foi possível fazer commit automático (${err.message})`)
 }
 
