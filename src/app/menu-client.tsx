@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CartSidebar } from '@/components/cart-sidebar'
-import { Lock, UserPlus, Users, Home, MapPin, ShieldCheck, Search, Tag, Flame } from 'lucide-react'
+import { Lock, UserPlus, Users, Home, MapPin, ShieldCheck, Search, Tag, Flame, ChevronDown } from 'lucide-react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import {
   SiteHeader,
@@ -263,30 +263,26 @@ export function MenuClient({
               />
             </div>
 
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-              <button
-                onClick={() => setActiveCategory('all')}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
-                  activeCategory === 'all'
-                    ? 'bg-brand-red text-white shadow-md shadow-brand-red/25'
-                    : 'border border-stone-200 bg-white text-stone-600 hover:border-amber-400'
-                }`}
-              >
-                Todos os produtos
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
-                    activeCategory === cat.id
-                      ? 'bg-brand-red text-white shadow-md shadow-brand-red/25'
-                      : 'border border-stone-200 bg-white text-stone-600 hover:border-amber-400'
-                  }`}
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+              <label htmlFor="filtro-categoria" className="text-xs font-black uppercase tracking-[0.18em] text-stone-500">
+                Categoria
+              </label>
+              <div className="relative w-full sm:w-80">
+                <select
+                  id="filtro-categoria"
+                  value={String(activeCategory)}
+                  onChange={(e) => setActiveCategory(e.target.value === 'all' ? 'all' : Number(e.target.value))}
+                  className="w-full appearance-none rounded-xl border border-stone-200 bg-white py-3 pl-4 pr-10 text-sm font-semibold text-stone-700 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
                 >
-                  {cat.name}
-                </button>
-              ))}
+                  <option value="all">Todos os produtos</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              </div>
             </div>
           </div>
 

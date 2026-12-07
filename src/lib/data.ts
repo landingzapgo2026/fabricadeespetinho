@@ -49,7 +49,7 @@ const IMG = {
   arroz: 'https://images.pexels.com/photos/19781602/pexels-photo-19781602.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   vinagrete: 'https://images.pexels.com/photos/34284708/pexels-photo-34284708.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   batata: 'https://images.pexels.com/photos/39799185/pexels-photo-39799185.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-  paoalho: 'https://images.pexels.com/photos/18303016/pexels-photo-18303016.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+  paoalho: '/landing/pao-alho.jpg',
   cerveja: 'https://images.pexels.com/photos/8215110/pexels-photo-8215110.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   refrigerante: 'https://images.pexels.com/photos/2479242/pexels-photo-2479242.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
   agua: 'https://images.pexels.com/photos/8215113/pexels-photo-8215113.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
