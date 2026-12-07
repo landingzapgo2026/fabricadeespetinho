@@ -1,16 +1,11 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 23:20:07
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-20-07.tar.gz`
+## Execução: 06/12/2026, 23:20:16
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-20-16.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- ublic/landing/CREDITOS.txt
-- ublic/landing/pao-alho.jpg
-- rc/app/menu-client.tsx
-- rc/components/landing/sections.tsx
-- rc/lib/data.ts
-- public/landing/pao-alho-legacy.jpg
+- INALIZACAO.md
 
 ## Árvore de diretórios e arquivos
 ```
@@ -47,6 +42,7 @@ FINALIZACAO.md.20261206-225100.bak
 FINALIZACAO.md.20261206-225939.bak
 FINALIZACAO.md.20261206-230643.bak
 FINALIZACAO.md.20261206-231107.bak
+FINALIZACAO.md.20261206-232015.bak
 PROMPT-EXECUCAO.md
 _legacy_vite/
 _legacy_vite/App.tsx
@@ -281,7 +277,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_23-20-07.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_23-20-16.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
