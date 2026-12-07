@@ -1,12 +1,16 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 22:44:20
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-44-20.tar.gz`
+## Execução: 06/12/2026, 22:50:51
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-50-51.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
-- fotos/
+- otos/images.jpeg
+- ublic/landing/CREDITOS.txt
+- rc/components/landing/sections.tsx
+- fotos/espetinho.jpeg
+- fotos/espetofrango.jpeg
+- public/landing/hero-espetinho.jpg
 
 ## Árvore de diretórios e arquivos
 ```
@@ -53,7 +57,8 @@ auditoria.md
 auditoriaprocesso.md
 eslint.config.js
 fotos/
-fotos/images.jpeg
+fotos/espetinho.jpeg
+fotos/espetofrango.jpeg
 next-env.d.ts
 next.config.js
 opencode.json
@@ -85,6 +90,7 @@ public/landing/espetos.jpg
 public/landing/file-mignon.jpg
 public/landing/fraldinha.jpg
 public/landing/frango.jpg
+public/landing/hero-espetinho.jpg
 public/landing/hero.jpg
 public/landing/kafta.jpg
 public/landing/linguica.jpg
@@ -269,7 +275,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_22-44-20.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_22-50-51.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado

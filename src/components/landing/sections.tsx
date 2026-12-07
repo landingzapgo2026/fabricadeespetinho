@@ -63,7 +63,7 @@ export function SiteHeader({ cartCount, onOpenCart, onGoMenu }: { cartCount: num
 export function Hero() {
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0b0b0c] text-white">
-      <img src="/landing/hero.jpg" alt="Churrasco com espetos na brasa" className="absolute inset-0 h-full w-full object-cover opacity-45" />
+      <img src="/landing/hero-espetinho.jpg" alt="Espetinhos da Fábrica de Espetos" className="absolute inset-0 h-full w-full object-cover opacity-55" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0c] via-[#0b0b0c]/85 to-[#0b0b0c]/20" />
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0b0c] to-transparent" />
 
@@ -131,7 +131,7 @@ export function Hero() {
 
 export function TrustBar() {
   const itens = [
-    { icon: Beef, titulo: 'Corte na hora', texto: 'Bovinos e suínos selecionados' },
+    { icon: Beef, titulo: 'Carnes frescas e selecionadas', texto: '' },
     { icon: Flame, titulo: 'Espetos artesanais', texto: 'Tempero da casa, na brasa' },
     { icon: Truck, titulo: 'Delivery rápido', texto: 'Pentecoste e região' },
     { icon: ShieldCheck, titulo: 'Preço de clube', texto: 'Cliente cadastrado paga menos' },
@@ -146,7 +146,7 @@ export function TrustBar() {
             </span>
             <div>
               <p className="text-sm font-bold text-stone-900">{i.titulo}</p>
-              <p className="text-xs text-stone-500">{i.texto}</p>
+              {i.texto && <p className="text-xs text-stone-500">{i.texto}</p>}
             </div>
           </div>
         ))}

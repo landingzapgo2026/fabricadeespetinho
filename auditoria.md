@@ -741,3 +741,20 @@
 - fotos/
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 22:50:51
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-50-51.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- otos/images.jpeg
+- ublic/landing/CREDITOS.txt
+- rc/components/landing/sections.tsx
+- fotos/espetinho.jpeg
+- fotos/espetofrango.jpeg
+- public/landing/hero-espetinho.jpg
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.
