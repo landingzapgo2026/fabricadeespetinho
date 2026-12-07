@@ -33,14 +33,6 @@ export function SiteHeader({ cartCount, onOpenCart, onGoMenu }: { cartCount: num
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={waLink()}
-            target={WHATSAPP ? '_blank' : undefined}
-            rel="noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-[#053b1c] shadow-md transition hover:brightness-110 sm:flex"
-          >
-            <Phone className="h-4 w-4" /> WhatsApp
-          </a>
           <button
             onClick={onOpenCart}
             className="relative flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-sm font-bold text-amber-300 transition hover:bg-amber-500/20"
@@ -63,12 +55,12 @@ export function SiteHeader({ cartCount, onOpenCart, onGoMenu }: { cartCount: num
 export function Hero() {
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0b0b0c] text-white">
-      <img src="/landing/hero-espetinho.jpg" alt="Espetinhos da Fábrica de Espetos" className="absolute inset-0 h-full w-full object-cover opacity-55" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0c] via-[#0b0b0c]/85 to-[#0b0b0c]/20" />
+      <img src="/landing/hero-espetinho.jpg" alt="Espetinhos da Fábrica de Espetos" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0c]/95 via-[#0b0b0c]/60 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0b0c] to-transparent" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
-        <div>
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20 lg:py-28">
+        <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-400">
             <MapPin className="h-3.5 w-3.5" /> Pentecoste · Ceará
           </span>
@@ -90,17 +82,9 @@ export function Hero() {
             >
               Ver cardápio e pedir <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href={waLink()}
-              target={WHATSAPP ? '_blank' : undefined}
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/10"
-            >
-              <Phone className="h-4 w-4 text-[#25D366]" /> Pedir no WhatsApp
-            </a>
           </div>
 
-          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+          <dl className="mt-10 grid max-w-lg grid-cols-2 gap-4 border-t border-white/10 pt-6">
             <div>
               <dt className="text-2xl font-black text-amber-400">+100</dt>
               <dd className="text-xs text-white/60">cortes e espetinhos</dd>
@@ -109,20 +93,7 @@ export function Hero() {
               <dt className="text-2xl font-black text-amber-400">20–40<span className="text-sm"> min</span></dt>
               <dd className="text-xs text-white/60">entrega em Pentecoste</dd>
             </div>
-            <div>
-              <dt className="text-2xl font-black text-amber-400">-15%</dt>
-              <dd className="text-xs text-white/60">para cliente cadastrado</dd>
-            </div>
           </dl>
-        </div>
-
-        <div className="relative hidden lg:block">
-          <div className="absolute -right-6 top-8 w-[420px] rotate-2 overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/60">
-            <img src="/landing/espetos.jpg" alt="Espetinhos variados na grelha" className="h-[300px] w-full object-cover" />
-          </div>
-          <div className="absolute right-24 top-56 w-[300px] -rotate-3 overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/60">
-            <img src="/landing/picanha.jpg" alt="Picanha bovina" className="h-[230px] w-full object-cover" />
-          </div>
         </div>
       </div>
     </section>
@@ -132,21 +103,21 @@ export function Hero() {
 export function TrustBar() {
   const itens = [
     { icon: Beef, titulo: 'Carnes frescas e selecionadas', texto: '' },
-    { icon: Flame, titulo: 'Espetos artesanais', texto: 'Tempero da casa, na brasa' },
+    { icon: Flame, titulo: 'Só espetos artesanais e gourmetizados', texto: '' },
     { icon: Truck, titulo: 'Delivery rápido', texto: 'Pentecoste e região' },
     { icon: ShieldCheck, titulo: 'Preço de clube', texto: 'Cliente cadastrado paga menos' },
   ]
   return (
     <section className="border-y border-black/5 bg-[#faf7f2]">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-12 gap-y-10 px-6 py-12 sm:grid-cols-2 sm:gap-x-16 sm:py-14 lg:grid-cols-4 lg:gap-x-8 lg:px-8 lg:py-16">
         {itens.map((i) => (
-          <div key={i.titulo} className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
-              <i.icon className="h-5 w-5" />
+          <div key={i.titulo} className="flex items-start gap-4">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-700">
+              <i.icon className="h-7 w-7" />
             </span>
-            <div>
-              <p className="text-sm font-bold text-stone-900">{i.titulo}</p>
-              {i.texto && <p className="text-xs text-stone-500">{i.texto}</p>}
+            <div className="pt-0.5">
+              <p className="text-base font-extrabold leading-snug tracking-tight text-stone-900 sm:text-lg">{i.titulo}</p>
+              {i.texto && <p className="mt-1 text-sm font-medium leading-relaxed text-stone-500">{i.texto}</p>}
             </div>
           </div>
         ))}
@@ -391,10 +362,20 @@ export function WhatsAppFloat() {
       href={waLink()}
       target={WHATSAPP ? '_blank' : undefined}
       rel="noreferrer"
-      aria-label="Falar no WhatsApp"
-      className="fixed bottom-24 right-4 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/30 transition hover:scale-105"
+      aria-label="Pedir no WhatsApp"
+      className="group fixed bottom-5 right-5 z-[60] flex items-center gap-3"
     >
-      <Phone className="h-6 w-6" />
+      <span className="pointer-events-none hidden items-center gap-2 rounded-full bg-[#0F172A]/95 px-5 py-3 text-sm font-extrabold text-white opacity-90 shadow-2xl shadow-black/30 ring-1 ring-white/15 backdrop-blur transition-all duration-300 group-hover:opacity-100 group-hover:-translate-x-1 sm:flex">
+        <span className="h-2 w-2 rounded-full bg-[#25D366] shadow-[0_0_8px_2px_rgba(37,211,102,0.8)]" />
+        Pedir no WhatsApp
+      </span>
+      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#2ee06f] via-[#25D366] to-[#0f8a5f] text-white shadow-2xl shadow-emerald-900/50 ring-4 ring-white/80 transition-transform duration-300 group-hover:scale-110 group-active:scale-95">
+        <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40" />
+        <Phone className="relative h-7 w-7 drop-shadow" />
+        <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-black text-[#1a0d00] ring-2 ring-white">
+          !
+        </span>
+      </span>
     </a>
   )
 }
