@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { toast } from 'sonner'
 import { formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -163,16 +162,7 @@ export function MenuClient({
     setClienteLogado(false)
   }
 
-  const abrirCarrinho = () => {
-    if (totalItens === 0) {
-      toast('Favor adicionar item ao carrinho', {
-        description: 'Escolha uma carne ou espetinho no cardápio.',
-        icon: '🛒',
-      })
-      return
-    }
-    setCartOpen(true)
-  }
+  const abrirCarrinho = () => setCartOpen(true)
 
   return (
     <div className="min-h-screen bg-[#faf7f2]">

@@ -1,6 +1,6 @@
 'use client'
 
-import { X } from 'lucide-react'
+import { ShoppingCart, X } from 'lucide-react'
 import { cn } from '@/components/ui'
 import { Button } from '@/components/ui/button'
 import { formatCurrency, formatWeight } from '@/lib/utils'
@@ -64,22 +64,39 @@ export function CartSidebar({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={onClose}>
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
-      <div className="relative w-full max-w-md p-4 bg-background border border-border rounded-xl shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrinho de compras"
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto p-4 bg-background border border-border rounded-xl shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold">Seu Carrinho</h2>
-          <Button variant="outline" size="sm" onClick={onClose}>
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <ShoppingCart className="h-5 w-5" /> Seu Carrinho
+            {!isEmpty && (
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
+                {items.reduce((acc, i) => acc + i.quantity, 0)}
+              </span>
+            )}
+          </h2>
+          <Button variant="outline" size="sm" onClick={onClose} aria-label="Fechar carrinho">
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         <div className="flex-1 overflow-y-auto mb-6 space-y-3">
           {isEmpty ? (
-            <div className="flex flex-col items-center justify-center py-10 text-center">
-              <X className="h-12 w-12 text-muted-foreground mb-2" />
-              <p className="text-sm font-medium text-muted-foreground">Favor adicionar item ao carrinho</p>
-              <p className="text-xs text-muted-foreground mt-1">Escolha uma carne ou espetinho no cardápio.</p>
-              <Button onClick={onClose} className="mt-4">
-                Voltar ao Cardápio
+            <div className="flex min-h-[220px] flex-col items-center justify-center py-8 text-center">
+              <span className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
+                <ShoppingCart className="h-8 w-8 text-muted-foreground" />
+              </span>
+              <p className="text-base font-bold text-foreground">Seu carrinho está vazio</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Favor adicionar item ao carrinho para continuar.
+              </p>
+              <Button onClick={onClose} className="mt-5">
+                Ver itens no cardápio
               </Button>
             </div>
           ) : (
