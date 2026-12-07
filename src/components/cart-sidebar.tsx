@@ -76,7 +76,8 @@ export function CartSidebar({
           {isEmpty ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <X className="h-12 w-12 text-muted-foreground mb-2" />
-              <p className="text-sm text-muted-foreground">Seu carrinho está vazio</p>
+              <p className="text-sm font-medium text-muted-foreground">Favor adicionar item ao carrinho</p>
+              <p className="text-xs text-muted-foreground mt-1">Escolha uma carne ou espetinho no cardápio.</p>
               <Button onClick={onClose} className="mt-4">
                 Voltar ao Cardápio
               </Button>

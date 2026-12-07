@@ -689,3 +689,16 @@
 - INALIZACAO.md
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 22:34:10
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-34-10.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- rc/app/menu-client.tsx
+- rc/components/cart-sidebar.tsx
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.
