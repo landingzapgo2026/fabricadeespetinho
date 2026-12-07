@@ -1,13 +1,12 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 22:42:32
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-42-32.tar.gz`
+## Execução: 06/12/2026, 22:44:20
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-44-20.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- rc/app/menu-client.tsx
-- rc/components/cart-sidebar.tsx
-- ailwind.config.js
+- INALIZACAO.md
+- fotos/
 
 ## Árvore de diretórios e arquivos
 ```
@@ -39,6 +38,7 @@ FINALIZACAO.md.20261206-213045.bak
 FINALIZACAO.md.20261206-220242.bak
 FINALIZACAO.md.20261206-222523.bak
 FINALIZACAO.md.20261206-223528.bak
+FINALIZACAO.md.20261206-224410.bak
 PROMPT-EXECUCAO.md
 _legacy_vite/
 _legacy_vite/App.tsx
@@ -53,6 +53,7 @@ auditoria.md
 auditoriaprocesso.md
 eslint.config.js
 fotos/
+fotos/images.jpeg
 next-env.d.ts
 next.config.js
 opencode.json
@@ -268,7 +269,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_22-42-32.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_22-44-20.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
