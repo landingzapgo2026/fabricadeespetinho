@@ -872,3 +872,22 @@
 - INALIZACAO.md
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 23:30:00
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-30-00.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- ublic/landing/CREDITOS.txt
+- rc/components/landing/sections.tsx
+- fotos/costelasuina.jpeg
+- "fotos/espetinhos diversoscrus.jpeg"
+- fotos/picanha.jpeg
+- public/landing/cortes-costela-suina.jpg
+- public/landing/cortes-espetos-crus.jpg
+- public/landing/cortes-picanha.jpg
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.

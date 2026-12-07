@@ -29,3 +29,7 @@ cupim.jpg — File:Smoked Brisket with smoke ring.jpg — CC BY-SA 4.0 — https
 kafta.jpg — File:Soslu sis kofte.jpg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Soslu_sis_kofte.jpg
 
 hero-espetinho.jpg — foto enviada pelo cliente (pasta fotos/espetinho.jpeg)
+
+cortes-picanha.jpg — foto enviada pelo cliente (fotos/picanha.jpeg)
+cortes-costela-suina.jpg — foto enviada pelo cliente (fotos/costelasuina.jpeg)
+cortes-espetos-crus.jpg — foto enviada pelo cliente (fotos/espetinhos diversoscrus.jpeg)

@@ -129,19 +129,19 @@ export function TrustBar() {
 export function CortesShowcase() {
   const cards = [
     {
-      img: '/landing/bovinos.jpg',
+      img: '/landing/cortes-picanha.jpg',
       titulo: 'Bovinos',
       texto: 'Picanha, filé mignon, maminha, fraldinha, ancho, cupim, costela e miúdos.',
       tags: ['Nobres', 'Churrasco', 'Panela'],
     },
     {
-      img: '/landing/suinos.jpg',
+      img: '/landing/cortes-costela-suina.jpg',
       titulo: 'Suínos',
       texto: 'Lombo, pernil, copa, costelinha, leitão, bacon, pancetta, calabresa e torresmo.',
       tags: ['Cortes', 'Defumados', 'Embutidos'],
     },
     {
-      img: '/landing/espetos.jpg',
+      img: '/landing/cortes-espetos-crus.jpg',
       titulo: 'Espetinhos',
       texto: 'Picanha, kafta, costela, cupim, camarão, legumes, queijo coalho e muito mais.',
       tags: ['Tradicionais', 'Premium', 'Frango', 'Porco'],

@@ -1,11 +1,18 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 23:20:16
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-20-16.tar.gz`
+## Execução: 06/12/2026, 23:30:00
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-30-00.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
+- ublic/landing/CREDITOS.txt
+- rc/components/landing/sections.tsx
+- fotos/costelasuina.jpeg
+- "fotos/espetinhos diversoscrus.jpeg"
+- fotos/picanha.jpeg
+- public/landing/cortes-costela-suina.jpg
+- public/landing/cortes-espetos-crus.jpg
+- public/landing/cortes-picanha.jpg
 
 ## Árvore de diretórios e arquivos
 ```
@@ -57,9 +64,12 @@ auditoria.md
 auditoriaprocesso.md
 eslint.config.js
 fotos/
+fotos/costelasuina.jpeg
 fotos/espetinho.jpeg
+fotos/espetinhos diversoscrus.jpeg
 fotos/espetofrango.jpeg
 fotos/paode alho.jpeg
+fotos/picanha.jpeg
 next-env.d.ts
 next.config.js
 opencode.json
@@ -84,6 +94,9 @@ public/landing/alcatra.jpg
 public/landing/bacon.jpg
 public/landing/bovinos.jpg
 public/landing/combo.jpg
+public/landing/cortes-costela-suina.jpg
+public/landing/cortes-espetos-crus.jpg
+public/landing/cortes-picanha.jpg
 public/landing/costela.jpg
 public/landing/costelinha.jpg
 public/landing/cupim.jpg
@@ -277,7 +290,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_23-20-16.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_23-30-00.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
