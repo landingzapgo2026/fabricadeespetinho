@@ -1,11 +1,12 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 23:06:46
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-06-46.tar.gz`
+## Execução: 06/12/2026, 23:11:00
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_23-11-00.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
+- rc/components/landing/sections.tsx
+- "fotos/paode alho.jpeg"
 
 ## Árvore de diretórios e arquivos
 ```
@@ -57,6 +58,7 @@ eslint.config.js
 fotos/
 fotos/espetinho.jpeg
 fotos/espetofrango.jpeg
+fotos/paode alho.jpeg
 next-env.d.ts
 next.config.js
 opencode.json
@@ -273,7 +275,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_23-06-46.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_23-11-00.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado

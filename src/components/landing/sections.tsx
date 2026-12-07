@@ -105,7 +105,7 @@ export function TrustBar() {
     { icon: Beef, titulo: 'Carnes frescas e selecionadas', texto: 'Direto do nosso açougue' },
     { icon: Flame, titulo: 'Só espetos artesanais e gourmetizados', texto: 'Tempero da casa, na brasa' },
     { icon: Truck, titulo: 'Delivery rápido', texto: 'Pentecoste e região' },
-    { icon: ShieldCheck, titulo: 'Preço de clube', texto: 'Cliente cadastrado paga menos' },
+    { icon: ShieldCheck, titulo: 'Cliente cadastrado paga menos', texto: '' },
   ]
   return (
     <section className="border-y border-black/5 bg-[#faf7f2]">
@@ -117,7 +117,7 @@ export function TrustBar() {
             </span>
             <div className="pt-0.5">
               <p className="text-base font-extrabold leading-snug tracking-tight text-stone-900 sm:text-lg">{i.titulo}</p>
-              {i.texto && <p className="mt-1 text-sm font-medium leading-relaxed text-stone-500">{i.texto}</p>}
+              {i.texto && <p className="mt-1 text-base font-extrabold leading-snug tracking-tight text-stone-900 sm:text-lg">{i.texto}</p>}
             </div>
           </div>
         ))}
