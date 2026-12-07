@@ -1,7 +1,7 @@
 # Finalização — Chatbot IA
 
 - Projeto: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos`
-- Data: 06/12/2026 20:56:48
+- Data: 06/12/2026 21:02:37
 - Status: **PRONTO PARA PUBLICAR**
 
 ## Checagens
@@ -17,7 +17,7 @@
 ## Limpeza
 
 - Nenhuma (use `--cleanup` para encerrar servidores de teste e remover temporários).
-- Relatório anterior preservado em `FINALIZACAO.md.20261206-205649.bak` (este script reescreve `FINALIZACAO.md`).
+- Relatório anterior preservado em `FINALIZACAO.md.20261206-210238.bak` (este script reescreve `FINALIZACAO.md`).
 
 ## Como retomar
 
