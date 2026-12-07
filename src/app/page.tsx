@@ -3,7 +3,11 @@ export const dynamic = 'force-dynamic'
 import { prisma } from '@/lib/prisma'
 import { MenuClient } from './menu-client'
 
-export default async function MenuPage() {
+export default async function MenuPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ mesa?: string }>
+}) {
   let categories: any[] = []
   let products: any[] = []
   let marketingConfigs: any[] = []
@@ -38,6 +42,7 @@ export default async function MenuPage() {
   })
 
   const pedidoMinimo = parseFloat(marketingMap['pedido-minimo-valor'] || '25.00')
+  const mesa = (await searchParams)?.mesa ?? null
 
   return (
     <MenuClient
@@ -46,6 +51,7 @@ export default async function MenuPage() {
       marketingConfigs={marketingMap}
       paoPremium={paoPremium}
       pedidoMinimo={pedidoMinimo}
+      mesa={mesa}
     />
   )
 }

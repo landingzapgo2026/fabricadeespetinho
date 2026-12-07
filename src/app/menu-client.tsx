@@ -7,8 +7,19 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardTitle } from '@/components/ui/card'
 import { CartSidebar } from '@/components/cart-sidebar'
-import { Lock, UserPlus, Users, Home, MapPin, Phone, Tag, ShieldCheck, ArrowRight } from 'lucide-react'
+import { Lock, UserPlus, Users, Home, MapPin, ShieldCheck, Search, Tag, Flame } from 'lucide-react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
+import {
+  SiteHeader,
+  Hero,
+  TrustBar,
+  CortesShowcase,
+  ComoFunciona,
+  Qualidade,
+  ClienteVipBanner,
+  SiteFooter,
+  WhatsAppFloat,
+} from '@/components/landing/sections'
 
 export function MenuClient({
   categories,
@@ -16,41 +27,42 @@ export function MenuClient({
   marketingConfigs = {},
   paoPremium = null,
   pedidoMinimo = 25,
+  mesa = null,
 }: {
   categories: any[]
   products: any[]
   marketingConfigs?: Record<string, string>
   paoPremium?: any
   pedidoMinimo?: number
+  mesa?: string | null
 }) {
-  const [activeTab, setActiveTab] = useState<'menu' | 'portal'>('menu')
   const [activePortalTab, setActivePortalTab] = useState<'equipe' | 'cliente'>('equipe')
   const [searchQuery, setSearchQuery] = useState('')
+  const [activeCategory, setActiveCategory] = useState<number | 'all'>('all')
   const [cartOpen, setCartOpen] = useState(false)
   const [cart, setCart] = useState<any[]>([])
   const [clienteLogado, setClienteLogado] = useState<boolean>(false)
-  const [deliveryFee, setDeliveryFee] = useState(0)
-  const [bannerAtivo, setBannerAtivo] = useState(marketingConfigs['pao-alho-premium-banner-ativo'] === 'true')
-  const [paoFotoUrl, setPaoFotoUrl] = useState(marketingConfigs['pao-alho-premium-foto-url'] || '')
+  const [deliveryFee] = useState(0)
+  const [bannerAtivo] = useState(marketingConfigs['pao-alho-premium-banner-ativo'] === 'true')
+  const [paoFotoUrl] = useState(marketingConfigs['pao-alho-premium-foto-url'] || '')
 
   const filteredProducts = products.filter((p) => {
     const matchSearch =
       !searchQuery ||
       p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (p.description && p.description.toLowerCase().includes(searchQuery.toLowerCase()))
-    return matchSearch
+    const matchCategory = activeCategory === 'all' || p.categoryId === activeCategory
+    return matchSearch && matchCategory
   })
 
   // Usar preço de cliente cadastrado se logado, senão preço varejo
-  const getPrice = (p: any) => clienteLogado && p.precoClienteCadastrado ? p.precoClienteCadastrado : p.price
-  const getEconomia = (p: any) => clienteLogado && p.precoClienteCadastrado ? p.price - p.precoClienteCadastrado : 0
+  const getPrice = (p: any) => (clienteLogado && p.precoClienteCadastrado ? p.precoClienteCadastrado : p.price)
+  const getEconomia = (p: any) => (clienteLogado && p.precoClienteCadastrado ? p.price - p.precoClienteCadastrado : 0)
 
   const subtotal = cart.reduce((acc, item) => acc + item.total, 0)
   const total = subtotal + deliveryFee
+  const totalItens = cart.reduce((acc, item) => acc + item.quantity, 0)
 
-  // Verifica se já tem pão de alho no carrinho
-  const temPaoNoCarrinho = cart.some((item) => item.code === 'PA-001' || item.code === 'PA-002')
-  // Verifica se tem espeto ou carne no carrinho para disparar upsell
   const temEspetoOuCarne = cart.some((item) => item.type === 'ESPETO' || item.type === 'ACOGUE')
   const precoUpsell = parseFloat(marketingConfigs['pao-alho-premium-preco-upsell'] || '11.90')
 
@@ -144,7 +156,6 @@ export function MenuClient({
 
   const handleLoginCliente = () => {
     setClienteLogado(true)
-    setActivePortalTab('cliente')
   }
 
   const handleLogoutCliente = () => {
@@ -152,293 +163,292 @@ export function MenuClient({
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Portal de Acesso no topo */}
-      <section className="bg-primary/90 text-primary-foreground py-6 border-b border-border/30">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <Home className="h-5 w-5" />
-              <h1 className="text-xl font-bold">Fábrica de Espetos</h1>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-primary-foreground/80">
-              <MapPin className="h-3 w-3" />
-              <span>Pentecoste - CE</span>
-            </div>
-          </div>
+    <div className="min-h-screen bg-[#faf7f2]">
+      <SiteHeader cartCount={totalItens} onOpenCart={() => setCartOpen(true)} />
 
-          <Tabs value={activePortalTab} onValueChange={setActivePortalTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-primary/30 rounded-lg p-1">
-              <TabsTrigger
-                value="equipe"
-                onClick={() => setActivePortalTab('equipe')}
-                className={cn(
-                  'px-4 py-2 rounded-md text-sm font-medium transition-colors',
-                  activePortalTab === 'equipe'
-                    ? 'bg-white text-primary shadow-sm'
-                    : 'text-primary-foreground/70 hover:bg-primary/10'
-                )}
-              >
-                <Users className="h-4 w-4 mr-2" />
-                Acesso Equipe / Setores
-              </TabsTrigger>
-              <TabsTrigger
-                value="cliente"
-                onClick={() => setActivePortalTab('cliente')}
-                className={cn(
-                  'px-4 py-2 rounded-md text-sm font-medium transition-colors',
-                  activePortalTab === 'cliente'
-                    ? 'bg-white text-primary shadow-sm'
-                    : 'text-primary-foreground/70 hover:bg-primary/10'
-                )}
-              >
-                <UserPlus className="h-4 w-4 mr-2" />
-                Cadastro / Login Clientes
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="equipe" className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-              <Button
-                onClick={() => window.location.href = '/setor/acougue'}
-                className="w-full bg-white text-primary py-3 flex items-center justify-center gap-2 hover:bg-primary/50 transition-colors"
-              >
-                <Tag className="h-4 w-4" />
-                <span>Açougue</span>
-              </Button>
-              <Button
-                onClick={() => window.location.href = '/setor/producao'}
-                className="w-full bg-white text-primary py-3 flex items-center justify-center gap-2 hover:bg-primary/50 transition-colors"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                <span>Produção</span>
-              </Button>
-              <Button
-                onClick={() => window.location.href = '/pdv'}
-                className="w-full bg-white text-primary py-3 flex items-center justify-center gap-2 hover:bg-primary/50 transition-colors"
-              >
-                <Lock className="h-4 w-4" />
-                <span>Caixa / PDV</span>
-              </Button>
-              <Button
-                onClick={() => window.location.href = '/admin'}
-                className="w-full bg-white text-primary py-3 flex items-center justify-center gap-2 hover:bg-primary/50 transition-colors"
-              >
-                <Users className="h-4 w-4" />
-                <span>Administrativo</span>
-              </Button>
-            </TabsContent>
-
-            <TabsContent value="cliente" className="mt-4">
-              <Card className="max-w-2xl">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-3 mb-4">
-                    <ShieldCheck className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <h3 className="font-semibold text-primary">Cliente Cadastrado = Preço Exclusivo</h3>
-                      <p className="text-sm text-primary-foreground/80">
-                        Clientes cadastrados pagam preço diferenciado (tabela exclusiva de atacado/clube) e têm acesso a benefícios e descontos exclusivos em carnes, kits e espetos!
-                      </p>
-                    </div>
-                  </div>
-
-                  {clienteLogado ? (
-                    <div className="bg-green-50 border border-green-100 rounded-lg p-4 mb-6">
-                      <h4 className="font-semibold text-green-900 mb-2">✅ Você está logado como cliente cadastrado</h4>
-                      <p className="text-sm text-green-800">
-                        Toda a vitrine agora exibe o <strong>Preço Exclusivo Cliente Cadastrado</strong> com o quanto você economiza em cada produto.
-                      </p>
-                      <Button variant="outline" onClick={handleLogoutCliente} className="w-full">
-                        Sair da conta de cliente
-                      </Button>
-                    </div>
-                  ) : (
-                    <form onClick={handleLoginCliente} className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Nome Completo / Razão Social</label>
-                        <Input placeholder="Ex: João Silva" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">CPF ou CNPJ</label>
-                        <Input placeholder="Ex: 000.000.000-00" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">E-mail</label>
-                        <Input type="email" placeholder="joao@email.com" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">WhatsApp / Telefone</label>
-                        <Input placeholder="(85) 9xxxx-xxxx" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Endereço / Bairro em Pentecoste - CE</label>
-                        <Input placeholder="Ex: Centro, Rua X, 123" />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Senha</label>
-                        <Input type="password" placeholder="••••••••" />
-                      </div>
-                      <Button type="submit" className="w-full bg-white text-primary py-2 font-bold">
-                        Cadastrar e Entrar <ArrowRight className="h-4 w-4 ml-2" />
-                      </Button>
-                    </form>
-                  )}
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
+      {mesa && (
+        <div className="flex flex-wrap items-center justify-center gap-3 bg-amber-100 px-4 py-2 text-sm font-bold text-amber-900">
+          <span className="inline-flex items-center gap-1.5"><Home className="h-4 w-4" /> Você está na mesa {mesa}</span>
+          <a href="/" className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-900 shadow-sm">Sair da mesa</a>
         </div>
-      </section>
-
-      {/* Banner Premium - Pão de Alho */}
-      {bannerAtivo && paoPremium && (
-        <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border-b border-border/30 py-8">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex flex-col lg:flex-row lg:items-center gap-6 rounded-2xl border border-gold-500/30 bg-gray-800/50 p-6 relative overflow-hidden">
-              {/* Selo lançamento */}
-              <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-600 text-amber-50 text-xs font-bold tracking-wide border border-amber-400/30">
-                  🔥 LANÇAMENTO PREMIUM • EMBALADO A VÁCUO
-                </span>
-              </div>
-
-              {/* Foto */}
-              <div className="lg:w-1/3 flex items-center justify-center">
-                <img
-                  src={paoFotoUrl || 'https://images.unsplash.com/photo-1559338352-14d3c790909b?w=600&q=80'}
-                  alt="Pão de Alho Premium"
-                  className="w-full h-48 object-cover rounded-lg shadow-xl"
-                />
-              </div>
-
-              {/* Texto */}
-              <div className="lg:w-2/3">
-                <h2 className="text-2xl font-bold text-amber-100 mb-2">
-                  Pão de Alho Artesanal da Fábrica — Pacote com 3 Unidades
-                </h2>
-                <p className="text-gray-300 mb-4">
-                  Crocante por fora, absurdamente cremoso por dentro. Pronto em 7 min na brasa ou AirFryer!
-                </p>
-                <div className="flex items-baseline gap-3 mb-6">
-                  <span className="text-3xl font-bold text-white">
-                    {clienteLogado && paoPremium.precoClienteCadastrado
-                      ? formatCurrency(paoPremium.precoClienteCadastrado)
-                      : formatCurrency(paoPremium.price)}
-                  </span>
-                  <span className="text-sm text-gray-400 line-through">
-                    {formatCurrency(paoPremium.price)}
-                  </span>
-                  {clienteLogado && paoPremium.precoClienteCadastrado && (
-                    <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">
-                      Economia {formatCurrency(paoPremium.price - paoPremium.precoClienteCadastrado)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button
-                    onClick={addPaoPremiumUpsell}
-                    className="w-full sm:w-auto bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg shadow-amber-900/20"
-                  >
-                    Adicionar ao Pedido
-                  </Button>
-                  {clienteLogado ? null : (
-                    <Button
-                      variant="outline"
-                      className="w-full sm:w-auto border-amber-500 text-amber-400 hover:bg-amber-500 hover:text-white py-3 px-6 rounded-lg font-bold"
-                    >
-                      Cadastre-se e Pague {formatCurrency(precoUpsell)}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       )}
 
-      {/* Cardápio */}
-      <div className="flex flex-col lg:flex-row h-[calc(100vh-140px)]">
-        <aside className="lg:w-72 lg:flex-shrink-0 border-r border-border p-4 overflow-y-auto hidden lg:block">
-          <div className="space-y-4">
-            <div className="relative">
+      <Hero />
+      <TrustBar />
+      <CortesShowcase />
+
+      {/* CARDÁPIO */}
+      <section id="cardapio" className="scroll-mt-20 bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-700">Cardápio digital</p>
+              <h2 className="mt-2 text-3xl font-black text-stone-900 sm:text-4xl">Escolha sua carne e seus espetinhos</h2>
+              <p className="mt-2 text-stone-600">
+                {products.length} produtos disponíveis · pedido mínimo {formatCurrency(pedidoMinimo)} · entrega ou retirada
+              </p>
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-xs font-semibold text-stone-600">
+              <Flame className="h-4 w-4 text-orange-600" /> Carne fresca, cortada no dia
+            </div>
+          </div>
+
+          {/* Banner Premium - Pão de Alho */}
+          {bannerAtivo && paoPremium && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-[#1a1206] via-[#241708] to-[#120c04] text-white shadow-xl">
+              <div className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center">
+                <div className="flex items-center justify-center lg:w-1/3">
+                  <img
+                    src={paoFotoUrl || '/landing/pao-alho.jpg'}
+                    alt="Pão de Alho Premium"
+                    className="h-48 w-full rounded-xl object-cover shadow-xl"
+                  />
+                </div>
+                <div className="lg:w-2/3">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-600 px-3 py-1 text-[11px] font-bold tracking-wide text-amber-50">
+                    🔥 LANÇAMENTO PREMIUM • EMBALADO A VÁCUO
+                  </span>
+                  <h3 className="mt-3 text-2xl font-black text-amber-100">
+                    Pão de Alho Artesanal da Fábrica — Pacote com 3 Unidades
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-300">
+                    Crocante por fora, absurdamente cremoso por dentro. Pronto em 7 min na brasa ou AirFryer!
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-3">
+                    <span className="text-3xl font-black text-white">
+                      {clienteLogado && paoPremium.precoClienteCadastrado
+                        ? formatCurrency(paoPremium.precoClienteCadastrado)
+                        : formatCurrency(paoPremium.price)}
+                    </span>
+                    <span className="text-sm text-stone-400 line-through">{formatCurrency(paoPremium.price)}</span>
+                    {clienteLogado && paoPremium.precoClienteCadastrado && (
+                      <span className="rounded bg-green-500/20 px-2 py-1 text-xs text-green-400">
+                        Economia {formatCurrency(paoPremium.price - paoPremium.precoClienteCadastrado)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <Button
+                      onClick={addPaoPremiumUpsell}
+                      className="rounded-xl bg-amber-600 px-6 py-3 font-bold text-white shadow-lg shadow-amber-900/20 hover:bg-amber-500"
+                    >
+                      Adicionar ao Pedido
+                    </Button>
+                    {!clienteLogado && (
+                      <a
+                        href="#cliente"
+                        className="inline-flex items-center justify-center rounded-xl border border-amber-500 px-6 py-3 font-bold text-amber-400 transition hover:bg-amber-500 hover:text-white"
+                      >
+                        Cadastre-se e pague {formatCurrency(precoUpsell)}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Busca e filtros */}
+          <div className="mt-8 space-y-4">
+            <div className="relative max-w-xl">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
-                placeholder="Buscar produtos..."
+                placeholder="Buscar por picanha, espetinho, linguiça, pão de alho..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full rounded-xl border border-stone-200 bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
               />
-              <div className="absolute left-3 top-2 h-4 w-4 text-muted-foreground">🔍</div>
             </div>
-            <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Categorias</p>
-              <Button
-                variant={!clienteLogado ? 'default' : 'outline'}
-                onClick={() => {}}
-                className="w-full justify-start text-left px-3"
+
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+              <button
+                onClick={() => setActiveCategory('all')}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
+                  activeCategory === 'all'
+                    ? 'bg-brand-red text-white shadow-md shadow-brand-red/25'
+                    : 'border border-stone-200 bg-white text-stone-600 hover:border-amber-400'
+                }`}
               >
-                Todos os Produtos
-              </Button>
+                Todos os produtos
+              </button>
               {categories.map((cat) => (
-                <Button
+                <button
                   key={cat.id}
-                  variant="outline"
-                  className="w-full justify-start text-left px-3"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
+                    activeCategory === cat.id
+                      ? 'bg-brand-red text-white shadow-md shadow-brand-red/25'
+                      : 'border border-stone-200 bg-white text-stone-600 hover:border-amber-400'
+                  }`}
                 >
                   {cat.name}
-                </Button>
+                </button>
               ))}
             </div>
           </div>
-        </aside>
 
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-          <div className="lg:hidden mb-4">
-            <input
-              type="text"
-              placeholder="Buscar produtos..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Grid */}
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredProducts.map((p) => (
-              <div key={p.id} className="animate-in fade-in zoom-in duration-300">
-                <ProductCardItem
-                  product={p}
-                  onAdd={addToCart}
-                  clienteLogado={clienteLogado}
-                  getPrice={getPrice}
-                  getEconomia={getEconomia}
-                />
-              </div>
+              <ProductCardItem
+                key={p.id}
+                product={p}
+                onAdd={addToCart}
+                clienteLogado={clienteLogado}
+                getPrice={getPrice}
+                getEconomia={getEconomia}
+              />
             ))}
           </div>
-        </main>
-      </div>
 
-      {/* Carrinho flutuante */}
-      <div className="fixed bottom-0 left-0 right-0 z-50">
-        <CartSidebar
-          items={cart}
-          subtotal={subtotal}
-          deliveryFee={deliveryFee}
-          total={total}
-          onCheckout={handleCheckout}
-          onRemove={removeFromCart}
-          onUpdateQuantity={updateQuantity}
-          open={cartOpen}
-          onClose={() => setCartOpen(false)}
-          clienteLogado={clienteLogado}
-        />
-      </div>
+          {filteredProducts.length === 0 && (
+            <div className="mt-10 rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center">
+              <p className="text-lg font-bold text-stone-700">Nenhum produto encontrado</p>
+              <p className="mt-1 text-sm text-stone-500">Tente outra busca ou selecione outra categoria.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <ComoFunciona />
+      <ClienteVipBanner />
+
+      {/* LOGIN / CADASTRO DE CLIENTE */}
+      <section id="cliente" className="scroll-mt-20 bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-700">Clube do cliente</p>
+              <h2 className="mt-2 text-3xl font-black text-stone-900">Preço exclusivo de cliente cadastrado</h2>
+              <p className="mt-3 text-stone-600">
+                Cadastre-se gratuitamente e pague menos em carnes, espetinhos, kits e pão de alho. O desconto aparece
+                automaticamente em toda a vitrine.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-stone-700">
+                <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-green-600" /> Tabela de preço exclusiva</li>
+                <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-green-600" /> Ofertas de atacado e revenda</li>
+                <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-green-600" /> Atendimento prioritário no delivery</li>
+              </ul>
+            </div>
+
+            <Card className="border-stone-200 shadow-lg">
+              <CardContent className="p-6 sm:p-8">
+                {clienteLogado ? (
+                  <div className="rounded-xl border border-green-200 bg-green-50 p-5">
+                    <h3 className="font-bold text-green-900">✅ Você está logado como cliente cadastrado</h3>
+                    <p className="mt-2 text-sm text-green-800">
+                      Toda a vitrine agora exibe o <strong>Preço Exclusivo Cliente Cadastrado</strong> com o quanto você
+                      economiza em cada produto.
+                    </p>
+                    <Button variant="outline" onClick={handleLogoutCliente} className="mt-4 w-full">
+                      Sair da conta de cliente
+                    </Button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleLoginCliente} className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700">
+                        <UserPlus className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-bold text-stone-900">Cadastrar / Entrar</h3>
+                        <p className="text-sm text-stone-500">Leva menos de 1 minuto e o desconto é imediato.</p>
+                      </div>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Nome completo</label>
+                        <Input placeholder="Ex: João Silva" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">CPF ou CNPJ</label>
+                        <Input placeholder="000.000.000-00" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">E-mail</label>
+                        <Input type="email" placeholder="joao@email.com" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">WhatsApp</label>
+                        <Input placeholder="(85) 9xxxx-xxxx" />
+                      </div>
+                      <div className="space-y-1.5 sm:col-span-2">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Endereço / Bairro em Pentecoste</label>
+                        <Input placeholder="Ex: Centro, Rua X, 123" />
+                      </div>
+                      <div className="space-y-1.5 sm:col-span-2">
+                        <label className="text-xs font-bold uppercase tracking-wide text-stone-500">Senha</label>
+                        <Input type="password" placeholder="••••••••" />
+                      </div>
+                    </div>
+                    <Button type="submit" className="w-full rounded-xl bg-brand-red py-3 font-bold text-white shadow-lg shadow-brand-red/25 hover:bg-brand-redDark">
+                      Cadastrar e ver meu preço exclusivo
+                    </Button>
+                  </form>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <Qualidade />
+
+      {/* ÁREA DA EQUIPE */}
+      <section id="equipe" className="scroll-mt-20 bg-[#0b0b0c] py-14 text-white">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Operação</p>
+              <h2 className="mt-2 text-2xl font-black sm:text-3xl">Acesso da equipe</h2>
+              <p className="mt-2 text-sm text-white/60">Açougue, produção, salão, PDV e administração.</p>
+            </div>
+            <a href="/portal" className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 px-5 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/10">
+              Abrir portal de operação
+            </a>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <a href="/setor/acougue" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4 font-bold text-white transition hover:border-amber-500/50 hover:bg-white/10">
+              <Tag className="h-5 w-5 text-amber-400" /> Açougue
+            </a>
+            <a href="/setor/producao" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4 font-bold text-white transition hover:border-amber-500/50 hover:bg-white/10">
+              <ShieldCheck className="h-5 w-5 text-amber-400" /> Produção
+            </a>
+            <a href="/pdv" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4 font-bold text-white transition hover:border-amber-500/50 hover:bg-white/10">
+              <Lock className="h-5 w-5 text-amber-400" /> Caixa / PDV
+            </a>
+            <a href="/admin" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-5 py-4 font-bold text-white transition hover:border-amber-500/50 hover:bg-white/10">
+              <Users className="h-5 w-5 text-amber-400" /> Administrativo
+            </a>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/50">
+            <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Pentecoste - CE</span>
+            <span>·</span>
+            <span>Salão, mesas com QR Code e delivery integrados</span>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+      <WhatsAppFloat />
+
+      <CartSidebar
+        items={cart}
+        subtotal={subtotal}
+        deliveryFee={deliveryFee}
+        total={total}
+        onCheckout={handleCheckout}
+        onRemove={removeFromCart}
+        onUpdateQuantity={updateQuantity}
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        clienteLogado={clienteLogado}
+      />
     </div>
   )
-}
-
-function cn(...classes: (string | boolean | undefined)[]) {
-  return classes.filter(Boolean).join(' ')
 }
 
 function ProductCardItem({
@@ -459,53 +469,68 @@ function ProductCardItem({
   const outOfStock = product.stock <= (product.minStock || 0)
 
   return (
-    <Card className="overflow-hidden">
-      <div className="h-32 bg-muted flex items-center justify-center">
-        <span className="text-xs font-bold text-muted-foreground">{product.name.charAt(0)}</span>
+    <Card className="group flex flex-col overflow-hidden rounded-2xl border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+      <div className="relative h-40 overflow-hidden bg-stone-100">
+        <img
+          src={product.image || '/landing/bovinos.jpg'}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-stone-700 backdrop-blur">
+          {product.category?.name || (product.type === 'ESPETO' ? 'Espetinho' : 'Açougue')}
+        </span>
+        {outOfStock && (
+          <span className="absolute right-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-black text-white">
+            Esgotado
+          </span>
+        )}
       </div>
-      <CardContent className="p-4">
-        <div className="flex justify-between items-start mb-1">
-          <CardTitle className="text-base">{product.name}</CardTitle>
-          {outOfStock && <Badge variant="destructive" className="text-xs">Esgotado</Badge>}
+      <CardContent className="flex flex-1 flex-col p-4">
+        <div className="flex items-start justify-between gap-2">
+          <CardTitle className="text-base font-bold leading-snug text-stone-900">{product.name}</CardTitle>
         </div>
         {product.description && (
-          <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{product.description}</p>
+          <p className="mt-1 line-clamp-2 text-xs text-stone-500">{product.description}</p>
         )}
-        <div className="flex items-baseline gap-2 mb-1">
-          <span className="text-xl font-bold text-primary">{formatCurrency(preco)}</span>
-          {clienteLogado && economia > 0 && (
-            <>
-              <span className="text-xs text-green-600 line-through">{formatCurrency(product.price)}</span>
-              <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
-                Economia: {formatCurrency(economia)}
-              </Badge>
-            </>
-          )}
-          <span className="text-xs text-muted-foreground">
-            {product.unit === 'KG' ? '/kg' : product.unit === 'PCT' ? '/pct' : '/un'}
-          </span>
+
+        <div className="mt-auto pt-3">
+          <div className="flex items-baseline gap-2">
+            <span className="text-xl font-black text-brand-red">{formatCurrency(preco)}</span>
+            {clienteLogado && economia > 0 && (
+              <>
+                <span className="text-xs text-stone-400 line-through">{formatCurrency(product.price)}</span>
+                <Badge variant="outline" className="border-green-200 bg-green-50 text-[10px] text-green-700">
+                  -{formatCurrency(economia)}
+                </Badge>
+              </>
+            )}
+            <span className="text-xs text-stone-400">
+              {product.unit === 'KG' ? '/kg' : product.unit === 'PCT' ? '/pct' : '/un'}
+            </span>
+          </div>
+          <p className="mt-1 text-[11px] text-stone-400">
+            {product.percentualPerda && product.percentualPerda > 0
+              ? `Perda/limpeza: ${product.percentualPerda}%`
+              : `Estoque: ${product.stock} ${product.unit === 'KG' ? 'kg' : product.unit}`}
+          </p>
+          <Button
+            onClick={() =>
+              onAdd({
+                id: product.id,
+                name: product.name,
+                type: product.type,
+                unit: product.unit,
+                price: product.price,
+                precoClienteCadastrado: product.precoClienteCadastrado,
+              })
+            }
+            className="mt-3 w-full rounded-xl bg-brand-red font-bold text-white shadow-md shadow-brand-red/20 hover:bg-brand-redDark"
+            disabled={outOfStock || !product.active}
+          >
+            Adicionar ao carrinho
+          </Button>
         </div>
-        <div className="text-xs text-muted-foreground mb-3">
-          {product.percentualPerda && product.percentualPerda > 0
-            ? `Perda/limpeza: ${product.percentualPerda}%`
-            : `Estoque: ${product.stock} ${product.unit === 'KG' ? 'kg' : product.unit}`}
-        </div>
-        <Button
-          onClick={() =>
-            onAdd({
-              id: product.id,
-              name: product.name,
-              type: product.type,
-              unit: product.unit,
-              price: product.price,
-              precoClienteCadastrado: product.precoClienteCadastrado,
-            })
-          }
-          className="w-full"
-          disabled={outOfStock || !product.active}
-        >
-          Adicionar
-        </Button>
       </CardContent>
     </Card>
   )

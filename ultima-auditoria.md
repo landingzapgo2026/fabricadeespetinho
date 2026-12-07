@@ -1,11 +1,21 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 22:02:43
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-02-43.tar.gz`
+## Execução: 06/12/2026, 22:23:36
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-23-36.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
+- rc/app/layout.tsx
+- rc/app/menu-client.tsx
+- rc/app/page.tsx
+- ailwind.config.ts
+- AUDITORIA-LANDING.md
+- PROMPT-EXECUCAO.md
+- prisma/seed-catalogo.ts
+- public/landing/
+- src/app/api/whatsapp/
+- src/app/portal/
+- src/components/landing/
 
 ## Árvore de diretórios e arquivos
 ```
@@ -24,6 +34,7 @@
 .vercel/project.json
 .~lock.Instrucao do Garcom virtual.odt#
 AGENTS.md
+AUDITORIA-LANDING.md
 FINALIZACAO.md
 FINALIZACAO.md.20261206-191203.bak
 FINALIZACAO.md.20261206-195950.bak
@@ -34,6 +45,7 @@ FINALIZACAO.md.20261206-212555.bak
 FINALIZACAO.md.20261206-212643.bak
 FINALIZACAO.md.20261206-213045.bak
 FINALIZACAO.md.20261206-220242.bak
+PROMPT-EXECUCAO.md
 _legacy_vite/
 _legacy_vite/App.tsx
 _legacy_vite/index.css
@@ -59,9 +71,34 @@ prisma/migrations/20261206041504_init/
 prisma/migrations/20261206041504_init/migration.sql
 prisma/migrations/migration_lock.toml
 prisma/schema.prisma
+prisma/seed-catalogo.ts
 prisma/seed.ts
 public/
 public/favicon.svg
+public/landing/
+public/landing/CREDITOS.txt
+public/landing/acougue.jpg
+public/landing/alcatra.jpg
+public/landing/bacon.jpg
+public/landing/bovinos.jpg
+public/landing/combo.jpg
+public/landing/costela.jpg
+public/landing/costelinha.jpg
+public/landing/cupim.jpg
+public/landing/espetos.jpg
+public/landing/file-mignon.jpg
+public/landing/fraldinha.jpg
+public/landing/frango.jpg
+public/landing/hero.jpg
+public/landing/kafta.jpg
+public/landing/linguica.jpg
+public/landing/lombo.jpg
+public/landing/molhos.jpg
+public/landing/pao-alho.jpg
+public/landing/pernil.jpg
+public/landing/picanha.jpg
+public/landing/queijo-coalho.jpg
+public/landing/suinos.jpg
 public/placeholder-food.svg
 scripts/
 scripts/auditoria-backup.mjs
@@ -137,6 +174,8 @@ src/app/api/products/
 src/app/api/products/route.ts
 src/app/api/upload/
 src/app/api/upload/route.ts
+src/app/api/whatsapp/
+src/app/api/whatsapp/route.ts
 src/app/checkout/
 src/app/checkout/page.tsx
 src/app/globals.css
@@ -150,6 +189,8 @@ src/app/order/[id]/page.tsx
 src/app/page.tsx
 src/app/pdv/
 src/app/pdv/page.tsx
+src/app/portal/
+src/app/portal/page.tsx
 src/app/setor/
 src/app/setor/acougue/
 src/app/setor/acougue/page.tsx
@@ -178,6 +219,8 @@ src/components/client/PaymentPanel.tsx
 src/components/client/RatingScreen.tsx
 src/components/client/TableHeader.tsx
 src/components/client/TablePicker.tsx
+src/components/landing/
+src/components/landing/sections.tsx
 src/components/menu-client.tsx
 src/components/product-card.tsx
 src/components/ui/
@@ -230,7 +273,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_22-02-43.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_22-23-36.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado

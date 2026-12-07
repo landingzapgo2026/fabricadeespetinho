@@ -655,3 +655,25 @@
 - INALIZACAO.md
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 06/12/2026, 22:23:36
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_22-23-36.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- rc/app/layout.tsx
+- rc/app/menu-client.tsx
+- rc/app/page.tsx
+- ailwind.config.ts
+- AUDITORIA-LANDING.md
+- PROMPT-EXECUCAO.md
+- prisma/seed-catalogo.ts
+- public/landing/
+- src/app/api/whatsapp/
+- src/app/portal/
+- src/components/landing/
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.
