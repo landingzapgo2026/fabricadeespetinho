@@ -1,11 +1,14 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 06/12/2026, 21:13:15
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_21-13-15.tar.gz`
+## Execução: 06/12/2026, 21:17:48
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-07_21-17-48.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- INALIZACAO.md
+- UDITORIA_DEPLOY.md
+- ackage-lock.json
+- ackage.json
+- rc/app/menu-client.tsx
 
 ## Árvore de diretórios e arquivos
 ```
@@ -20,11 +23,8 @@
 .opencode/state/garcon-local.pid
 .opencode/state/shell-close.log
 .vercel/
-.vercel/README.txt
-.vercel/project.json
 .~lock.Instrucao do Garcom virtual.odt#
 AGENTS.md
-AUDITORIA_DEPLOY.md
 FINALIZACAO.md
 FINALIZACAO.md.20261206-191203.bak
 FINALIZACAO.md.20261206-195950.bak
@@ -226,7 +226,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-07_21-13-15.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-07_21-17-48.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado

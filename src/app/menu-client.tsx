@@ -489,7 +489,6 @@ function ProductCardItem({
           {product.percentualPerda && product.percentualPerda > 0
             ? `Perda/limpeza: ${product.percentualPerda}%`
             : `Estoque: ${product.stock} ${product.unit === 'KG' ? 'kg' : product.unit}`}
-          }
         </div>
         <Button
           onClick={() =>
