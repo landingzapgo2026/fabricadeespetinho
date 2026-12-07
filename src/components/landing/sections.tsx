@@ -102,8 +102,8 @@ export function Hero() {
 
 export function TrustBar() {
   const itens = [
-    { icon: Beef, titulo: 'Carnes frescas e selecionadas', texto: '' },
-    { icon: Flame, titulo: 'Só espetos artesanais e gourmetizados', texto: '' },
+    { icon: Beef, titulo: 'Carnes frescas e selecionadas', texto: 'Direto do nosso açougue' },
+    { icon: Flame, titulo: 'Só espetos artesanais e gourmetizados', texto: 'Tempero da casa, na brasa' },
     { icon: Truck, titulo: 'Delivery rápido', texto: 'Pentecoste e região' },
     { icon: ShieldCheck, titulo: 'Preço de clube', texto: 'Cliente cadastrado paga menos' },
   ]
