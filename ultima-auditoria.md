@@ -1,16 +1,11 @@
 # Última Auditoria — Fábrica de Espetos (Pentecoste - CE)
 
-## Execução: 30/12/2026, 02:55:03
-- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-30_02-55-03.tar.gz`
+## Execução: 30/12/2026, 03:05:12
+- Backup gerado: `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-30_03-05-12.tar.gz`
 - Status: ✅ SUCESSO
 
 ## Arquivos envolvidos nesta rodada
-- risma/seed-catalogo.ts
-- risma/seed.ts
-- rc/app/menu-client.tsx
-- rc/components/cart-sidebar.tsx
-- rc/components/landing/sections.tsx
-- rc/lib/data.ts
+- INALIZACAO.md
 
 ## Árvore de diretórios e arquivos
 ```
@@ -50,6 +45,7 @@ FINALIZACAO.md.20261206-231107.bak
 FINALIZACAO.md.20261206-232015.bak
 FINALIZACAO.md.20261206-233006.bak
 FINALIZACAO.md.20261230-023752.bak
+FINALIZACAO.md.20261230-025513.bak
 PROMPT-EXECUCAO.md
 _legacy_vite/
 _legacy_vite/App.tsx
@@ -290,7 +286,7 @@ vercel.json
 
 ## Verificações realizadas
 - [x] Pasta `backups/` criada
-- [x] Backup compactado gerado: `backup-2026-12-30_02-55-03.tar.gz`
+- [x] Backup compactado gerado: `backup-2026-12-30_03-05-12.tar.gz`
 - [x] Estrutura de pastas mapeada
 - [x] Arquivos modificados listados
 - [x] `ultima-auditoria.md` atualizado
