@@ -66,6 +66,38 @@ export function MenuClient({
   const temEspetoOuCarne = cart.some((item) => item.type === 'ESPETO' || item.type === 'ACOGUE')
   const precoUpsell = parseFloat(marketingConfigs['pao-alho-premium-preco-upsell'] || '11.90')
 
+  // Sugestão "Complete sua brasa" (pão de alho + queijo coalho defumado)
+  const codigosSugestao = ['PA-001', 'QJ-002']
+  const temPaoNoCarrinho = cart.some((item) => /p[ãa]o de alho/i.test(item.name) || item.code === 'PA-001' || item.code === 'PA-002')
+  const temQueijoNoCarrinho = cart.some((item) => /queijo coalho defumado/i.test(item.name) || item.code === 'QJ-002')
+  const quickAddItems = temEspetoOuCarne
+    ? codigosSugestao
+        .filter((code) => (code === 'PA-001' ? !temPaoNoCarrinho : !temQueijoNoCarrinho))
+        .map((code) => products.find((p: any) => p.code === code))
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p: any) => ({
+          code: p.code,
+          name: p.name,
+          price: clienteLogado && p.precoClienteCadastrado ? p.precoClienteCadastrado : p.price,
+          image: p.image,
+        }))
+    : []
+
+  const handleQuickAdd = (code: string) => {
+    const p = products.find((x: any) => x.code === code)
+    if (!p) return
+    addToCart({
+      id: p.id,
+      name: p.name,
+      type: p.type,
+      unit: p.unit,
+      price: p.price,
+      precoClienteCadastrado: p.precoClienteCadastrado,
+      code: p.code,
+    })
+  }
+
   const addPaoPremiumUpsell = () => {
     if (!paoPremium) return
     const precoAplicado = clienteLogado && paoPremium.precoClienteCadastrado
@@ -96,6 +128,7 @@ export function MenuClient({
     unit: 'KG' | 'UN' | 'PCT'
     price: number
     precoClienteCadastrado?: number | null
+    code?: string
   }) => {
     const precoAplicado = clienteLogado && product.precoClienteCadastrado
       ? product.precoClienteCadastrado
@@ -108,7 +141,7 @@ export function MenuClient({
       if (existing) {
         return prev.map((i) =>
           i.id === product.id
-            ? { ...i, quantity: i.quantity + 1, total: (i.quantity + 1) * i.precoAplicado, precoAplicado, economia }
+            ? { ...i, quantity: i.quantity + 1, total: (i.quantity + 1) * i.precoAplicado, precoAplicado, economia, code: product.code || i.code }
             : i
         )
       }
@@ -122,6 +155,7 @@ export function MenuClient({
           price: product.price,
           precoAplicado,
           economia,
+          code: product.code,
           quantity: 1,
           total: precoAplicado,
         },
@@ -185,9 +219,9 @@ export function MenuClient({
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-700">Cardápio digital</p>
-              <h2 className="mt-2 text-3xl font-black text-stone-900 sm:text-4xl">Escolha sua carne e seus espetinhos</h2>
+              <h2 className="mt-2 text-3xl font-black text-stone-900 sm:text-4xl">Escolha seus espetinhos e defumados</h2>
               <p className="mt-2 text-stone-600">
-                {products.length} produtos disponíveis · pedido mínimo {formatCurrency(pedidoMinimo)} · entrega ou retirada
+                {products.length} produtos disponíveis · pedido mínimo {formatCurrency(pedidoMinimo)} · entrega ou retirada em Pentecoste
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-xs font-semibold text-stone-600">
@@ -256,7 +290,7 @@ export function MenuClient({
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
-                placeholder="Buscar por picanha, espetinho, linguiça, pão de alho..."
+                placeholder="Buscar por espetinho, defumado, queijo, pão de alho..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full rounded-xl border border-stone-200 bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200"
@@ -444,6 +478,10 @@ export function MenuClient({
         open={cartOpen}
         onClose={() => setCartOpen(false)}
         clienteLogado={clienteLogado}
+        temEspetoOuCarne={temEspetoOuCarne}
+        temPaoNoCarrinho={temPaoNoCarrinho}
+        onQuickAdd={handleQuickAdd}
+        quickAddItems={quickAddItems}
       />
     </div>
   )
@@ -508,9 +546,7 @@ function ProductCardItem({
             </span>
           </div>
           <p className="mt-1 text-[11px] text-stone-400">
-            {product.percentualPerda && product.percentualPerda > 0
-              ? `Perda/limpeza: ${product.percentualPerda}%`
-              : `Estoque: ${product.stock} ${product.unit === 'KG' ? 'kg' : product.unit}`}
+            {product.unit === 'KG' ? 'Preço por kg' : product.unit === 'PCT' ? 'Pacote' : 'Unidade'} · pronto para a brasa
           </p>
           <Button
             onClick={() =>
@@ -521,6 +557,7 @@ function ProductCardItem({
                 unit: product.unit,
                 price: product.price,
                 precoClienteCadastrado: product.precoClienteCadastrado,
+                code: product.code,
               })
             }
             className="mt-3 w-full rounded-xl bg-brand-red font-bold text-white shadow-md shadow-brand-red/20 hover:bg-brand-redDark"

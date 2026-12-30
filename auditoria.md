@@ -927,3 +927,20 @@
 - Nenhum
 
 **Status:** ✅ Backup e auditoria realizados com sucesso.
+
+
+---
+
+## 📋 Registro — 30/12/2026, 02:55:03
+
+**Backup:** `/home/cesar/Documentos/Projetos/Fabrica de espetinhos/backups/backup-2026-12-30_02-55-03.tar.gz`
+
+**Arquivos alterados nesta rodada:**
+- risma/seed-catalogo.ts
+- risma/seed.ts
+- rc/app/menu-client.tsx
+- rc/components/cart-sidebar.tsx
+- rc/components/landing/sections.tsx
+- rc/lib/data.ts
+
+**Status:** ✅ Backup e auditoria realizados com sucesso.

@@ -65,14 +65,14 @@ export function Hero() {
             <MapPin className="h-3.5 w-3.5" /> Pentecoste · Ceará
           </span>
           <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Carne de verdade.
+            Espetinho na brasa.
             <span className="block bg-gradient-to-r from-amber-400 via-orange-400 to-red-500 bg-clip-text text-transparent">
-              Espeto na brasa.
+              Sabor que marca.
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Açougue e fábrica de espetinhos em Pentecoste. Cortes bovinos e suínos selecionados,
-            espetinhos do mercado nacional e tudo para o seu churrasco — com entrega ou retirada no balcão.
+            Espetinhos crus temperados, defumados artesanais e queijos especiais para grelhar — com pão de alho
+            da casa. Pronto para a brasa, a AirFryer ou a chapa. Entrega ou retirada em Pentecoste.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -86,8 +86,8 @@ export function Hero() {
 
           <dl className="mt-10 grid max-w-lg grid-cols-2 gap-4 border-t border-white/10 pt-6">
             <div>
-              <dt className="text-2xl font-black text-amber-400">+100</dt>
-              <dd className="text-xs text-white/60">cortes e espetinhos</dd>
+              <dt className="text-2xl font-black text-amber-400">6</dt>
+              <dd className="text-xs text-white/60">categorias especializadas</dd>
             </div>
             <div>
               <dt className="text-2xl font-black text-amber-400">20–40<span className="text-sm"> min</span></dt>
@@ -102,10 +102,10 @@ export function Hero() {
 
 export function TrustBar() {
   const itens = [
-    { icon: Beef, titulo: 'Carnes Selecionadas', texto: '' },
-    { icon: Flame, titulo: 'Espetos artesanais e gourmets', texto: '' },
-    { icon: Truck, titulo: 'Delivery Rápido', texto: '' },
-    { icon: ShieldCheck, titulo: 'Cliente com cadastro tem desconto', texto: '' },
+    { icon: Flame, titulo: 'Espetinhos crus temperados', texto: 'Prontos para a brasa' },
+    { icon: Beef, titulo: 'Defumados artesanais', texto: 'Sabor de lenha de verdade' },
+    { icon: Star, titulo: 'Queijos curados & pão de alho', texto: 'Para grelhar e acompanhar' },
+    { icon: Truck, titulo: 'Delivery rápido', texto: 'Cliente cadastrado tem desconto' },
   ]
   return (
     <section className="border-y border-black/5 bg-[#faf7f2]">
@@ -117,7 +117,7 @@ export function TrustBar() {
             </span>
             <div className="pt-0.5">
               <p className="text-base font-extrabold leading-snug tracking-tight text-stone-900 sm:text-lg">{i.titulo}</p>
-              {i.texto && <p className="mt-1 text-base font-extrabold leading-snug tracking-tight text-stone-900 sm:text-lg">{i.texto}</p>}
+              {i.texto && <p className="mt-1 text-sm font-semibold leading-snug text-stone-600">{i.texto}</p>}
             </div>
           </div>
         ))}
@@ -129,22 +129,22 @@ export function TrustBar() {
 export function CortesShowcase() {
   const cards = [
     {
-      img: '/landing/cortes-picanha.jpg',
-      titulo: 'Bovinos',
-      texto: 'Picanha, filé mignon, maminha, fraldinha, ancho, cupim, costela e miúdos.',
-      tags: ['Nobres', 'Churrasco', 'Panela'],
-    },
-    {
-      img: '/landing/cortes-costela-suina.jpg',
-      titulo: 'Suínos',
-      texto: 'Lombo, pernil, copa, costelinha, leitão, bacon, pancetta, calabresa e torresmo.',
-      tags: ['Cortes', 'Defumados', 'Embutidos'],
-    },
-    {
       img: '/landing/cortes-espetos-crus.jpg',
-      titulo: 'Espetinhos',
-      texto: 'Picanha, kafta, costela, cupim, camarão, legumes, queijo coalho e muito mais.',
-      tags: ['Tradicionais', 'Premium', 'Frango', 'Porco'],
+      titulo: 'Espetinhos Crus Temperados',
+      texto: 'Carne bovina, frango, porco/pernil e o xixo misto completo. Temperados na medida, prontos para a brasa.',
+      tags: ['Bovina', 'Frango', 'Porco', 'Xixo misto'],
+    },
+    {
+      img: '/landing/costelinha.jpg',
+      titulo: 'Defumados Artesanais',
+      texto: 'Costela suína, bacon, joelho, orelha e pé de porco defumados na lenha pela casa.',
+      tags: ['Na lenha', 'Artesanal', 'Pronto p/ finalizar'],
+    },
+    {
+      img: '/landing/queijo-coalho.jpg',
+      titulo: 'Queijos Curados & Pão de Alho',
+      texto: 'Queijo coalho, provolone, brie, gorgonzola, chèvre e pão de alho artesanal para fechar a brasa.',
+      tags: ['Para grelhar', 'Curados', 'Pão de alho'],
     },
   ]
   return (
@@ -152,15 +152,15 @@ export function CortesShowcase() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Açougue completo</p>
-            <h2 className="mt-2 text-3xl font-black sm:text-4xl">Do açougue para a sua brasa</h2>
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Nossa especialidade</p>
+            <h2 className="mt-2 text-3xl font-black sm:text-4xl">Da fábrica direto para a sua brasa</h2>
             <p className="mt-3 max-w-2xl text-white/60">
-              Mais de 100 opções entre cortes, miúdos, embutidos, espetinhos e acessórios. Tudo com preço de varejo e
-              preço exclusivo para cliente cadastrado.
+              Espetinhos crus temperados, defumados artesanais e queijos especiais com pão de alho da casa. Tudo pronto
+              para grelhar — com preço de varejo e desconto para cliente cadastrado.
             </p>
           </div>
           <a href="#cardapio" className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 px-5 py-2.5 text-sm font-bold text-amber-300 transition hover:bg-amber-500/10">
-            Ver catálogo completo <ArrowRight className="h-4 w-4" />
+            Ver cardápio completo <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 

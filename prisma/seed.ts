@@ -41,136 +41,89 @@ async function main() {
   }
   console.log(`🏘️ ${bairros.length} bairros criados`)
 
-  // 3. Categorias
+  // 3. Categorias (foco: espetinhos crus, defumados, queijos, pães de alho)
   const categorias = [
-    { name: '🔥 Promoções & Campeões', slug: 'promocoes-campeoes', type: ProductType.ESPETO, color: '#DC2626' },
-    { name: 'Meio Boi', slug: 'meio-boi', type: ProductType.ACOGUE, color: '#B22222' },
-    { name: 'Frango', slug: 'frango', type: ProductType.ACOGUE, color: '#D2691E' },
-    { name: 'Porco (Suíno)', slug: 'porco', type: ProductType.ACOGUE, color: '#CD853F' },
-    { name: 'Carneiro (Ovino)', slug: 'carneiro', type: ProductType.ACOGUE, color: '#8B4513' },
-    { name: 'Espetos Tradicionais', slug: 'espetos-tradicionais', type: ProductType.ESPETO, color: '#8B4513' },
-    { name: 'Espetos Especiais', slug: 'espetos-especiais', type: ProductType.ESPETO, color: '#A0522D' },
-    { name: 'Kits Compostos', slug: 'kits-compostos', type: ProductType.ESPETO, color: '#6B8E23' },
-    { name: 'Acompanhamentos Premium', slug: 'acompanhamentos-premium', type: ProductType.ESPETO, color: '#B8860B' },
-    { name: '⚡ Linha AirFryer', slug: 'linha-airfryer', type: ProductType.ESPETO, color: '#F59E0B' },
+    { name: 'Espetinhos na Brasa (Crus)', slug: 'espetinhos-na-brasa-crus', type: ProductType.ESPETO, color: '#B91C1C', description: 'Espetinhos crus temperados, prontos para a brasa' },
+    { name: 'Defumados da Casa', slug: 'defumados-da-casa', type: ProductType.ESPETO, color: '#7C2D12', description: 'Defumados artesanais da casa' },
+    { name: 'Queijos na Brasa & Curados', slug: 'queijos-na-brasa-curados', type: ProductType.ESPETO, color: '#B45309', description: 'Queijos especiais para grelhar e curados' },
+    { name: 'Pães de Alho & Acompanhamentos', slug: 'paes-de-alho-acompanhamentos', type: ProductType.ESPETO, color: '#92400E', description: 'Pães de alho artesanais e acompanhamentos' },
+    { name: 'Kits & Combos', slug: 'kits-combos', type: ProductType.ESPETO, color: '#991B1B', description: 'Combos prontos para a brasa' },
+    { name: 'Atacado & Revenda', slug: 'atacado-revenda', type: ProductType.ESPETO, color: '#374151', description: 'Caixas para revenda e compras em volume' },
   ]
   const categoriasCriadas: Record<string, any> = {}
   for (const c of categorias) {
     const cat = await prisma.category.upsert({
       where: { slug: c.slug },
-      update: {},
+      update: { name: c.name, color: c.color, description: c.description, type: c.type },
       create: c,
     })
     categoriasCriadas[c.slug] = cat
   }
-  console.log(`📂 ${categorias.length} categorias criadas`)
+  console.log(`📁 ${categorias.length} categorias criadas`)
 
-  // 4. Produtos - Açougue (com preço varejo, cliente cadastrado, % perda)
-  const produtosAcougue = [
-    // Bovino
-    { name: 'Picanha Bovina', code: 'AC-001', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 74.90, precoCliente: 64.90, perda: 5, stock: 30 },
-    { name: 'Alcatra', code: 'AC-002', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 54.90, precoCliente: 47.90, perda: 12, stock: 25 },
-    { name: 'Contra-Filé', code: 'AC-003', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 68.90, precoCliente: 59.90, perda: 15, stock: 20 },
-    { name: 'Coxão Mole', code: 'AC-004', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 42.90, precoCliente: 36.90, perda: 10, stock: 15 },
-    { name: 'Patinho', code: 'AC-005', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 38.90, precoCliente: 33.90, perda: 8, stock: 20 },
-    { name: 'Acém', code: 'AC-006', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 32.90, precoCliente: 28.90, perda: 18, stock: 15 },
-    { name: 'Costela Bovina', code: 'AC-007', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 34.90, precoCliente: 29.90, perda: 30, stock: 25 },
-    { name: 'Músculo', code: 'AC-008', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 28.90, precoCliente: 24.90, perda: 15, stock: 10 },
-    { name: 'Carne Moída', code: 'AC-009', category: 'meio-boi', unit: UnitType.KG, precoVarejo: 24.90, precoCliente: 21.90, perda: 5, stock: 20 },
-    // Frango
-    { name: 'Peito de Frango com Osso', code: 'AC-010', category: 'frango', unit: UnitType.KG, precoVarejo: 14.90, precoCliente: 12.90, perda: 22, stock: 25 },
-    { name: 'Filé de Peito de Frango', code: 'AC-011', category: 'frango', unit: UnitType.KG, precoVarejo: 18.90, precoCliente: 16.90, perda: 3, stock: 20 },
-    { name: 'Coxa e Sobrecoxa de Frango', code: 'AC-012', category: 'frango', unit: UnitType.KG, precoVarejo: 12.90, precoCliente: 11.50, perda: 18, stock: 30 },
-    { name: 'Meio da Asa / Tulipinha', code: 'AC-013', category: 'frango', unit: UnitType.KG, precoVarejo: 16.90, precoCliente: 14.90, perda: 12, stock: 15 },
-    { name: 'Coração de Frango', code: 'AC-014', category: 'frango', unit: UnitType.KG, precoVarejo: 9.90, precoCliente: 8.90, perda: 5, stock: 20 },
-    // Suíno
-    { name: 'Pernil Suíno', code: 'AC-015', category: 'porco', unit: UnitType.KG, precoVarejo: 22.90, precoCliente: 19.90, perda: 16, stock: 20 },
-    { name: 'Bisteca / Carré Suíno', code: 'AC-016', category: 'porco', unit: UnitType.KG, precoVarejo: 26.90, precoCliente: 23.90, perda: 20, stock: 15 },
-    { name: 'Costelinha Suína', code: 'AC-017', category: 'porco', unit: UnitType.KG, precoVarejo: 18.90, precoCliente: 16.50, perda: 28, stock: 15 },
-    { name: 'Lombo Suíno', code: 'AC-018', category: 'porco', unit: UnitType.KG, precoVarejo: 24.90, precoCliente: 21.90, perda: 8, stock: 12 },
-    { name: 'Barriga / Panceta', code: 'AC-019', category: 'porco', unit: UnitType.KG, precoVarejo: 28.90, precoCliente: 25.90, perda: 10, stock: 10 },
-    { name: 'Linguiça Toscana', code: 'AC-020', category: 'porco', unit: UnitType.KG, precoVarejo: 22.50, precoCliente: 20.50, perda: 2, stock: 25 },
-    // Ovino
-    { name: 'Pernil de Carneiro', code: 'AC-021', category: 'carneiro', unit: UnitType.KG, precoVarejo: 42.90, precoCliente: 38.90, perda: 20, stock: 10 },
-    { name: 'Paleta de Carneiro', code: 'AC-022', category: 'carneiro', unit: UnitType.KG, precoVarejo: 38.90, precoCliente: 34.90, perda: 24, stock: 8 },
-    { name: 'Carré de Carneiro', code: 'AC-023', category: 'carneiro', unit: UnitType.KG, precoVarejo: 58.90, precoCliente: 52.90, perda: 25, stock: 8 },
-    { name: 'Costela de Carneiro', code: 'AC-024', category: 'carneiro', unit: UnitType.KG, precoVarejo: 45.90, precoCliente: 41.90, perda: 32, stock: 6 },
-  ]
-
-  for (const p of produtosAcougue) {
-    await prisma.product.upsert({
-      where: { code: p.code },
-      update: {},
-      create: {
-        name: p.name,
-        code: p.code,
-        type: ProductType.ACOGUE,
-        categoryId: categoriasCriadas[p.category].id,
-        unit: p.unit,
-        price: p.precoVarejo,
-        precoClienteCadastrado: p.precoCliente,
-        stock: p.stock,
-        minStock: 5,
-        percentualPerda: p.perda,
-        active: true,
-      },
-    })
-  }
-  console.log(`🥩 ${produtosAcougue.length} produtos do Açougue criados`)
-
-  // 5. Produtos - Espetos e Kits
+  // 4. Produtos do catálogo focado (6 categorias)
   const produtosEspetos = [
-    { name: 'Espeto de Carne', code: 'ES-001', category: 'espetos-tradicionais', unit: UnitType.UN, precoVarejo: 6.50, precoCliente: 5.50, perda: 0, stock: 200 },
-    { name: 'Espeto de Frango', code: 'ES-002', category: 'espetos-tradicionais', unit: UnitType.UN, precoVarejo: 5.50, precoCliente: 4.50, perda: 0, stock: 200 },
-    { name: 'Espeto de Coração', code: 'ES-003', category: 'espetos-tradicionais', unit: UnitType.UN, precoVarejo: 6.00, precoCliente: 5.00, perda: 0, stock: 150 },
-    { name: 'Espeto de Linguiça Toscana', code: 'ES-004', category: 'espetos-tradicionais', unit: UnitType.UN, precoVarejo: 7.00, precoCliente: 6.00, perda: 0, stock: 150 },
-    { name: 'Espeto de Queijo Coalho', code: 'ES-005', category: 'espetos-tradicionais', unit: UnitType.UN, precoVarejo: 7.50, precoCliente: 6.50, perda: 0, stock: 100 },
-    { name: 'Espeto Medalhão de Frango com Bacon', code: 'ES-006', category: 'espetos-especiais', unit: UnitType.UN, precoVarejo: 9.50, precoCliente: 8.50, perda: 0, stock: 100 },
-    { name: 'Espeto Misto (Carne + Frango)', code: 'ES-007', category: 'espetos-especiais', unit: UnitType.UN, precoVarejo: 8.00, precoCliente: 7.00, perda: 0, stock: 100 },
-    { name: 'Espeto de Carneiro', code: 'ES-008', category: 'espetos-especiais', unit: UnitType.UN, precoVarejo: 10.50, precoCliente: 9.50, perda: 0, stock: 80 },
-    { name: 'Kit Feijoada Completo', code: 'ES-009', category: 'kits-compostos', unit: UnitType.KG, precoVarejo: 45.00, precoCliente: 39.00, perda: 0, stock: 50 },
-    { name: 'Kit Churrasco Misto', code: 'ES-010', category: 'kits-compostos', unit: UnitType.KG, precoVarejo: 55.00, precoCliente: 49.00, perda: 0, stock: 40 },
-    // Produtos Acompanhamentos Premium - Pão de Alho
-    { name: 'Pão de Alho Premium Tradicional (Pacote a Vácuo 3 Unid.)', code: 'PA-001', category: 'acompanhamentos-premium', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 14.50, precoUpsell: 12.90, perda: 0, stock: 60 },
-    { name: 'Pão de Alho Premium com Bacon Crocante Tipo Torresmo (Pacote a Vácuo 3 Unid.)', code: 'PA-002', category: 'acompanhamentos-premium', unit: UnitType.PCT, precoVarejo: 17.90, precoCliente: 14.90, precoUpsell: 11.50, perda: 0, stock: 50 },
-    { name: 'Combo Pronto "Churrasquinho no Pão de Alho"', code: 'PA-003', category: 'acompanhamentos-premium', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 15.90, precoUpsell: 14.50, perda: 0, stock: 40 },
-    // Campeões de Venda - Promoções
-    { name: 'Pacote Econômico "Mini Pão Recheado Dia a Dia" (5 Unid. a Vácuo)', code: 'CP-001', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 11.90, precoCliente: 10.90, precoUpsell: 9.90, perda: 0, stock: 80, destacado: true },
-    { name: 'Combo Família "Café & Janta Garantidos" (10 Mini Pães + 1 Pão de Alho Bacon)', code: 'CP-002', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 36.90, precoCliente: 32.90, precoUpsell: 29.90, perda: 0, stock: 40, destacado: true },
-    { name: 'Kit "Churrasquinho Express na AirFryer" (10 Espetos + 1 Pão de Alho Tradicional)', code: 'CP-003', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 49.90, precoCliente: 44.90, precoUpsell: 39.90, perda: 0, stock: 30, destacado: true },
-    // 8 Novos Campeões de Venda
-    { name: 'Combo Café da Manhã & Lanche "Pão de Alho + Café na AirFryer" (Pacote 6 Mini Pães Alho & Queijo)', code: 'CP-004', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 13.50, precoCliente: 11.90, precoUpsell: 10.90, perda: 0, stock: 60, destacado: true },
-    { name: 'Mistura Rápida do Almoço "Bife de Alcatra / Contra-Filé Temperado na Bandeja (500g)"', code: 'CP-005', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 22.90, precoCliente: 19.90, precoUpsell: 17.90, perda: 0, stock: 50, destacado: true },
-    { name: 'Combo Almoço de Domingo "Kit Feijoada Completa Família (2 Kg)"', code: 'CP-006', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 39.90, precoCliente: 34.90, precoUpsell: 31.90, perda: 0, stock: 30, destacado: true },
-    { name: 'Lanche da Tarde "Pacote 5 Mini Pães Recheados com Carne Moída & Bacon"', code: 'CP-007', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 14.50, precoCliente: 12.90, precoUpsell: 11.50, perda: 0, stock: 70, destacado: true },
-    { name: 'Janta Casal "4 Espetos Mistos + 1 Pacote Pão de Alho Bacon (3 Unid.)"', code: 'CP-008', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 34.90, precoCliente: 29.90, precoUpsell: 26.90, perda: 0, stock: 40, destacado: true },
-    { name: 'Combo Galera / Jogo "20 Espetos Sortidos + 2 Pacotes Pão de Alho Tradicional"', code: 'CP-009', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 99.90, precoCliente: 89.90, precoUpsell: 79.90, perda: 0, stock: 20, destacado: true },
-    { name: 'Kit Churrasco Completo "3 Kg de Carnes Selecionadas + 1 Pacote Pão de Alho Bacon"', code: 'CP-010', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 94.90, precoCliente: 84.90, precoUpsell: 74.90, perda: 0, stock: 15, destacado: true },
-    { name: 'Caixa Atacado Revendedor "30 Espetos Mistos + 5 Pacotes Pão de Alho (15 Unid.)"', code: 'CP-011', category: 'promocoes-campeoes', unit: UnitType.PCT, precoVarejo: 169.90, precoCliente: 149.90, precoUpsell: 139.90, perda: 0, stock: 10, destacado: true },
-    // 15 Produtos Linha AirFryer - Cafè da Manhã, Almoço, Lanche e Janta
-    { name: 'AirFryer Manhã 1 — Pacote 6 Mini Pães de Alho & Queijo Cremoso', code: 'AF-001', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 13.50, precoCliente: 11.90, precoRevenda: 9.50, precoUpsell: 10.90, perda: 0, stock: 60, destacado: true },
-    { name: 'AirFryer Manhã 2 — Pacote 5 Mini Pães Recheados com Carne Moída & Queijo', code: 'AF-002', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 13.90, precoCliente: 12.50, precoRevenda: 9.90, precoUpsell: 11.50, perda: 0, stock: 60, destacado: true },
-    { name: 'AirFryer Manhã 3 — Pacote 4 Pães Sovados com Bacon Crocante & Requeijão', code: 'AF-003', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 14.90, precoCliente: 13.50, precoRevenda: 10.50, precoUpsell: 12.50, perda: 0, stock: 50, destacado: true },
-    { name: 'AirFryer Almoço 1 — Bandeja Bife de Alcatra / Contra-Filé em Tiras Temperadas (500g)', code: 'AF-004', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 23.90, precoCliente: 20.90, precoRevenda: 17.90, precoUpsell: 21.90, perda: 0, stock: 40, destacado: true },
-    { name: 'AirFryer Almoço 2 — Bandeja Filé de Peito de Frango em Cubos Temperados (500g)', code: 'AF-005', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 15.90, precoCliente: 13.90, precoRevenda: 11.50, precoUpsell: 13.50, perda: 0, stock: 50, destacado: true },
-    { name: 'AirFryer Almoço 3 — Bandeja Tulipinha / Meio da Asa Temperada para Dourar (600g)', code: 'AF-006', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 14.90, precoRevenda: 12.50, precoUpsell: 14.50, perda: 0, stock: 40, destacado: true },
-    { name: 'AirFryer Almoço 4 — Bandeja Costelinha Suína Temperada Especial (600g)', code: 'AF-007', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 18.90, precoCliente: 16.50, precoRevenda: 13.90, precoUpsell: 16.50, perda: 0, stock: 30, destacado: true },
-    { name: 'AirFryer Lanche 1 — Pacote 5 Mini Pães Calabresa Acebolada & Parmesão', code: 'AF-008', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 13.50, precoCliente: 11.90, precoRevenda: 9.50, precoUpsell: 10.90, perda: 0, stock: 50, destacado: true },
-    { name: 'AirFryer Lanche 2 — Bandeja Almôndegas Recheadas com Bacon (10 Unid. / 400g)', code: 'AF-009', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 14.90, precoRevenda: 12.00, precoUpsell: 14.50, perda: 0, stock: 40, destacado: true },
-    { name: 'AirFryer Lanche 3 — Pacote 3 Pães de Alho Premium com Bacon Crocante (3 Unid.)', code: 'AF-010', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 17.90, precoCliente: 14.90, precoRevenda: 11.50, precoUpsell: 15.50, perda: 0, stock: 40, destacado: true },
-    { name: 'AirFryer Lanche 4 — Bandeja Linguiça Toscana em Gomos Temperados (500g)', code: 'AF-011', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 14.90, precoCliente: 12.90, precoRevenda: 10.50, precoUpsell: 12.50, perda: 0, stock: 50, destacado: true },
-    { name: 'AirFryer Janta 1 — Kit Individual "3 Espetos Mistos + 1 Pão de Alho Bacon"', code: 'AF-012', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 21.90, precoCliente: 18.90, precoRevenda: 15.00, precoUpsell: 19.50, perda: 0, stock: 30, destacado: true },
-    { name: 'AirFryer Janta 2 — Kit Casal "6 Espetos Sortidos + 1 Pacote Pão de Alho (3 Unid.)"', code: 'AF-013', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 36.90, precoCliente: 32.90, precoRevenda: 26.90, precoUpsell: 32.50, perda: 0, stock: 25, destacado: true },
-    { name: 'AirFryer Janta 3 — Bandeja Coração de Frango Temperado Especial (400g)', code: 'AF-014', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 17.90, precoCliente: 15.90, precoRevenda: 13.00, precoUpsell: 15.50, perda: 0, stock: 35, destacado: true },
-    { name: 'AirFryer Janta 4 — Kit Família Noite "10 Espetos AirFryer + 2 Pacotes Pão de Alho"', code: 'AF-015', category: 'linha-airfryer', unit: UnitType.PCT, precoVarejo: 56.90, precoCliente: 49.90, precoRevenda: 41.90, precoUpsell: 52.50, perda: 0, stock: 20, destacado: true },
+    // Espetinhos na Brasa (Crus) — todos /un
+    { name: 'Espeto de Carne Bovina Temperada', code: 'EB-001', category: 'espetinhos-na-brasa-crus', unit: UnitType.UN, precoVarejo: 7.50, precoCliente: 6.50, perda: 0, stock: 200, image: '/landing/espetos.jpg', desc: 'Cubos de carne bovina selecionada, tempero da casa. Pronto para a brasa.', destacado: true },
+    { name: 'Espeto de Frango Temperado', code: 'EB-002', category: 'espetinhos-na-brasa-crus', unit: UnitType.UN, precoVarejo: 6.50, precoCliente: 5.50, perda: 0, stock: 200, image: '/landing/frango.jpg', desc: 'Frango marinado no alho e ervas, suculento na brasa.', destacado: true },
+    { name: 'Espeto de Porco / Pernil', code: 'EB-003', category: 'espetinhos-na-brasa-crus', unit: UnitType.UN, precoVarejo: 6.90, precoCliente: 5.90, perda: 0, stock: 180, image: '/landing/suinos.jpg', desc: 'Pernil suíno em cubos, tempero artesanal e leve toque defumado.' },
+    { name: 'Espeto de Xixo Misto — Carne, Frango, Linguiça, Cebola e Pimentão', code: 'EB-004', category: 'espetinhos-na-brasa-crus', unit: UnitType.UN, precoVarejo: 9.90, precoCliente: 8.50, perda: 0, stock: 150, image: '/landing/espetos.jpg', desc: 'O xixo completo: carne, frango, linguiça, cebola e pimentão no mesmo espeto.', destacado: true },
+
+    // Defumados da Casa
+    { name: 'Costela Suína Defumada', code: 'DF-001', category: 'defumados-da-casa', unit: UnitType.KG, precoVarejo: 39.90, precoCliente: 34.90, perda: 0, stock: 25, image: '/landing/costelinha.jpg', desc: 'Defumada lentamente na lenha. Sugestão: finalize na brasa 10 min para caramelizar.' },
+    { name: 'Bacon Artesanal Defumado', code: 'DF-002', category: 'defumados-da-casa', unit: UnitType.PCT, precoVarejo: 24.90, precoCliente: 21.90, perda: 0, stock: 40, image: '/landing/bacon.jpg', desc: 'Bacon curado e defumado na casa. Sugestão: fatias na chapa ou na brasa até crocante.' },
+    { name: 'Joelho de Porco Defumado', code: 'DF-003', category: 'defumados-da-casa', unit: UnitType.UN, precoVarejo: 34.90, precoCliente: 29.90, perda: 0, stock: 20, image: '/landing/suinos.jpg', desc: 'Joelho defumado e pré-cozido. Sugestão: leve à brasa para pururucar a pele.' },
+    { name: 'Orelha Suína Defumada', code: 'DF-004', category: 'defumados-da-casa', unit: UnitType.PCT, precoVarejo: 18.90, precoCliente: 15.90, perda: 0, stock: 25, image: '/landing/suinos.jpg', desc: 'Defumada e temperada. Sugestão: grelhe e sirva como petisco crocante.' },
+    { name: 'Pé de Porco Defumado', code: 'DF-005', category: 'defumados-da-casa', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 13.90, perda: 0, stock: 25, image: '/landing/suinos.jpg', desc: 'Defumado artesanal. Sugestão: ideal para feijoada ou finalizado na brasa.' },
+
+    // Queijos na Brasa & Curados
+    { name: 'Espeto de Queijo Coalho Tradicional', code: 'QJ-001', category: 'queijos-na-brasa-curados', unit: UnitType.UN, precoVarejo: 7.90, precoCliente: 6.90, perda: 0, stock: 120, image: '/landing/queijo-coalho.jpg', desc: 'Queijo coalho firme, perfeito para dourar na brasa sem derreter.', destacado: true },
+    { name: 'Espeto de Queijo Coalho Defumado', code: 'QJ-002', category: 'queijos-na-brasa-curados', unit: UnitType.UN, precoVarejo: 8.90, precoCliente: 7.90, perda: 0, stock: 120, image: '/landing/queijo-coalho.jpg', desc: 'Coalho defumado na casa. Sugestão: grelhe até criar crosta dourada.', destacado: true },
+    { name: 'Queijo Provolone Curado para Grelha (200g)', code: 'QJ-003', category: 'queijos-na-brasa-curados', unit: UnitType.PCT, precoVarejo: 18.90, precoCliente: 16.50, perda: 0, stock: 40, image: '/landing/queijo-coalho.jpg', desc: 'Provolone curado em peça de 200g. Sugestão: grelhe inteiro e sirva com mel ou geleia.' },
+    { name: 'Queijo Brie Artesanal (125g)', code: 'QJ-004', category: 'queijos-na-brasa-curados', unit: UnitType.UN, precoVarejo: 24.90, precoCliente: 21.90, perda: 0, stock: 30, image: '/landing/queijo-coalho.jpg', desc: 'Ideal para assar ou grelhar com mel' },
+    { name: 'Queijo Gorgonzola Curado (150g)', code: 'QJ-005', category: 'queijos-na-brasa-curados', unit: UnitType.PCT, precoVarejo: 22.90, precoCliente: 19.90, perda: 0, stock: 30, image: '/landing/queijo-coalho.jpg', desc: 'Perfeito para finalizar carnes e molhos' },
+    { name: 'Queijo de Cabra Curado Tipo Chèvre (150g)', code: 'QJ-006', category: 'queijos-na-brasa-curados', unit: UnitType.PCT, precoVarejo: 26.90, precoCliente: 23.50, perda: 0, stock: 25, image: '/landing/queijo-coalho.jpg', desc: 'Curado, sabor marcante. Sugestão: sirva em tábua ou grelhe levemente.' },
+    { name: 'Queijo de Cabra Cremoso com Ervas (150g)', code: 'QJ-007', category: 'queijos-na-brasa-curados', unit: UnitType.PCT, precoVarejo: 27.90, precoCliente: 24.50, perda: 0, stock: 25, image: '/landing/queijo-coalho.jpg', desc: 'Cremoso com ervas finas. Sugestão: espalhe em pão de alho ou sirva com defumados.' },
+
+    // Pães de Alho & Acompanhamentos
+    { name: 'Pão de Alho Artesanal Tradicional — Pacote 3 Unid.', code: 'PA-001', category: 'paes-de-alho-acompanhamentos', unit: UnitType.PCT, precoVarejo: 16.90, precoCliente: 14.50, precoUpsell: 12.90, perda: 0, stock: 80, image: '/landing/pao-alho.jpg', desc: 'Crocante por fora, cremoso por dentro. Pronto em 7 min na brasa ou AirFryer.', destacado: true },
+    { name: 'Pão de Alho Premium com Bacon Crocante — Pacote 3 Unid.', code: 'PA-002', category: 'paes-de-alho-acompanhamentos', unit: UnitType.PCT, precoVarejo: 17.90, precoCliente: 14.90, precoUpsell: 11.90, perda: 0, stock: 70, image: '/landing/pao-alho.jpg', desc: 'Pão de alho artesanal com bacon crocante. Sugestão: 7 min na brasa virando sempre.', destacado: true },
+    { name: 'Mini Pães Recheados — Pacote 5 Unid.', code: 'PA-003', category: 'paes-de-alho-acompanhamentos', unit: UnitType.PCT, precoVarejo: 14.90, precoCliente: 12.90, perda: 0, stock: 60, image: '/landing/pao-alho.jpg', desc: 'Mini pães recheados, práticos para café, lanche ou acompanhamento.' },
+    { name: 'Farofa Crocante e Molhos da Casa', code: 'AC-001', category: 'paes-de-alho-acompanhamentos', unit: UnitType.PCT, precoVarejo: 12.90, precoCliente: 10.90, perda: 0, stock: 50, image: '/landing/molhos.jpg', desc: 'Farofa crocante artesanal + molho da casa. Sugestão: acompanha qualquer espeto ou defumado.' },
+
+    // Kits & Combos
+    { name: 'Kit Churrasco Clássico (Espetos Mistos + Queijo Coalho Defumado + Pão de Alho)', code: 'KT-001', category: 'kits-combos', unit: UnitType.PCT, precoVarejo: 59.90, precoCliente: 52.90, perda: 0, stock: 30, image: '/landing/combo.jpg', desc: 'Espetos mistos, queijo coalho defumado e pão de alho artesanal. Serve 2–3 pessoas.', destacado: true },
+    { name: 'Kit Feijoada Defumada Completa (Costela, Bacon, Joelho, Orelha e Pé Defumados)', code: 'KT-002', category: 'kits-combos', unit: UnitType.PCT, precoVarejo: 79.90, precoCliente: 69.90, perda: 0, stock: 20, image: '/landing/costelinha.jpg', desc: 'Seleção completa de defumados da casa para feijoada. Sugestão: deixe de molho e cozinhe com feijão preto.' },
+    { name: 'Tábua Brasa & Queijos Finos (Espetos + Provolone + Brie + Queijo de Cabra)', code: 'KT-003', category: 'kits-combos', unit: UnitType.PCT, precoVarejo: 99.90, precoCliente: 87.90, perda: 0, stock: 15, image: '/landing/combo.jpg', desc: 'Espetos selecionados com provolone, brie e queijo de cabra. Sugestão: monte a tábua e finalize na brasa.', destacado: true },
+
+    // Atacado & Revenda
+    { name: 'Caixa Atacado Espetos Variados a Vácuo — 30 Unid.', code: 'AT-001', category: 'atacado-revenda', unit: UnitType.PCT, precoVarejo: 169.90, precoCliente: 149.90, precoRevenda: 129.90, perda: 0, stock: 15, image: '/landing/combo.jpg', desc: '30 espetos variados embalados a vácuo. Ideal para revenda, eventos e freezer.' },
+    { name: 'Caixa Atacado Pão de Alho Artesanal — 10 Pacotes', code: 'AT-002', category: 'atacado-revenda', unit: UnitType.PCT, precoVarejo: 139.90, precoCliente: 124.90, precoRevenda: 109.90, perda: 0, stock: 15, image: '/landing/pao-alho.jpg', desc: '10 pacotes (30 unidades) de pão de alho artesanal a vácuo. Pronto para revenda.' },
   ]
 
   for (const p of produtosEspetos) {
     await prisma.product.upsert({
       where: { code: p.code },
-      update: {},
+      update: {
+        name: p.name,
+        description: p.desc || null,
+        type: ProductType.ESPETO,
+        categoryId: categoriasCriadas[p.category].id,
+        unit: p.unit,
+        price: p.precoVarejo,
+        precoClienteCadastrado: p.precoCliente,
+        precoPromocionalUpsell: p.precoUpsell || null,
+        precoRevenda: p.precoRevenda || null,
+        stock: p.stock,
+        minStock: 10,
+        percentualPerda: p.perda,
+        active: true,
+        destacado: p.destacado || false,
+        image: p.image || null,
+      },
       create: {
         name: p.name,
+        description: p.desc || null,
         code: p.code,
         type: ProductType.ESPETO,
         categoryId: categoriasCriadas[p.category].id,
@@ -184,10 +137,20 @@ async function main() {
         percentualPerda: p.perda,
         active: true,
         destacado: p.destacado || false,
+        image: p.image || null,
       },
     })
   }
-  console.log(`🍢 ${produtosEspetos.length} produtos de Espetos/Kits criados`)
+  console.log(`🍢 ${produtosEspetos.length} produtos do catálogo focado criados/atualizados`)
+
+  // Desativa produtos antigos que não fazem parte do novo catálogo (mantém no banco para histórico/admin)
+  const codigosNovos = new Set(produtosEspetos.map((p) => p.code))
+  const antigos = await prisma.product.findMany({ where: { active: true }, select: { id: true, code: true } })
+  const paraDesativar = antigos.filter((p) => !codigosNovos.has(p.code))
+  if (paraDesativar.length > 0) {
+    await prisma.product.updateMany({ where: { id: { in: paraDesativar.map((p) => p.id) } }, data: { active: false } })
+  }
+  console.log(`🙈 ${paraDesativar.length} produtos antigos desativados da vitrine (mantidos no banco)`)
 
   // 6. Insumos (Matéria-Prima) - 22 insumos detalhados para fichas técnicas dos campeões
   const insumos = [
@@ -232,17 +195,17 @@ async function main() {
   }
   console.log(`🥩 ${insumos.length} insumos criados`)
 
-  // Vincular insumo Alcatra ao produto de estoque
+  // Vincular insumo Alcatra ao produto de estoque (se existir no catálogo)
   const prodAlcatra = await prisma.product.findUnique({ where: { code: 'AC-002' } })
-  if (prodAlcatra) {
+  if (prodAlcatra && insumosCriados['Alcatra / Contra-Filé Bovino Limpo']) {
     await prisma.insumo.update({
       where: { id: insumosCriados['Alcatra / Contra-Filé Bovino Limpo'].id },
       data: { produtoEstoqueId: prodAlcatra.id },
     })
   }
 
-  // 7. Ficha Técnica: Espeto de Carne com Bacon
-  const prodEspetoCarne = await prisma.product.findUnique({ where: { code: 'ES-001' } })
+  // 7. Ficha Técnica: Espeto de Carne Bovina (ou legado ES-001)
+  const prodEspetoCarne = await prisma.product.findUnique({ where: { code: 'EB-001' } }) || await prisma.product.findUnique({ where: { code: 'ES-001' } })
   if (prodEspetoCarne) {
     const ficha = await prisma.fichaTecnica.upsert({
       where: { produtoId: prodEspetoCarne.id },
